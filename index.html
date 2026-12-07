@@ -1,0 +1,2267 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thuyết Trình: Điều Chỉnh Cảm Xúc & Kế Hoạch Phát Triển Tài Chính Cá Nhân</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --surface-soft: #f0f5fa;
+      --ink: #0f172a;
+      --ink-muted: #475569;
+      --ink-light: #64748b;
+      --teal: #0e7490;
+      --teal-bright: #06b6d4;
+      --teal-soft: #ecfeff;
+      --amber: #ea580c;
+      --amber-soft: #fff7ed;
+      --emerald: #059669;
+      --emerald-soft: #ecfdf5;
+      --indigo: #4f46e5;
+      --indigo-soft: #eef2ff;
+      --border: #e2e8f0;
+      --shadow-sm: 0 4px 14px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 12px 32px rgba(15, 23, 42, 0.09);
+      --shadow-lg: 0 24px 60px rgba(15, 23, 42, 0.14);
+      --radius: 20px;
+      --radius-sm: 12px;
+      --font: "Be Vietnam Pro", "Segoe UI", system-ui, -apple-system, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: var(--font);
+      color: var(--ink);
+      background: #0f172a;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Presentation Stage */
+    .stage {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 20% 20%, #1e293b 0%, #0f172a 70%);
+      overflow: hidden;
+    }
+
+    .deck {
+      position: relative;
+      width: min(100vw, calc(100vh * 16 / 9));
+      height: min(100vh, calc(100vw * 9 / 16));
+      max-width: 1440px;
+      max-height: 810px;
+      background: var(--bg);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+
+    :fullscreen .deck,
+    :-webkit-full-screen .deck {
+      width: 100vw;
+      height: 100vh;
+      max-width: none;
+      max-height: none;
+      border-radius: 0;
+    }
+
+    /* Slide Base */
+    .slide {
+      position: absolute;
+      inset: 0;
+      padding: 36px 52px 72px;
+      display: flex;
+      flex-direction: column;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(36px) scale(0.985);
+      transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+      background: var(--bg);
+      overflow-y: auto;
+    }
+
+    .slide.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(0) scale(1);
+      z-index: 2;
+    }
+
+    .slide.prev {
+      opacity: 0;
+      transform: translateX(-36px) scale(0.985);
+    }
+
+    /* Decorative top accent bar */
+    .slide::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 6px;
+      background: linear-gradient(90deg, var(--amber) 0%, #f59e0b 35%, var(--teal-bright) 70%, var(--teal) 100%);
+    }
+
+    /* Typography & Headers */
+    .slide-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+      flex-shrink: 0;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    .badge-amber {
+      background: var(--amber-soft);
+      color: var(--amber);
+      border: 1px solid #fed7aa;
+    }
+
+    .badge-teal {
+      background: var(--teal-soft);
+      color: var(--teal);
+      border: 1px solid #a5f3fc;
+    }
+
+    .badge-indigo {
+      background: var(--indigo-soft);
+      color: var(--indigo);
+      border: 1px solid #c7d2fe;
+    }
+
+    .badge-emerald {
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      border: 1px solid #a7f3d0;
+    }
+
+    .slide-meta {
+      font-size: 13px;
+      color: var(--ink-light);
+      font-weight: 500;
+    }
+
+    h1 {
+      font-size: clamp(28px, 3.6vw, 46px);
+      font-weight: 800;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    h2 {
+      font-size: clamp(22px, 2.3vw, 31px);
+      font-weight: 800;
+      line-height: 1.24;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      font-size: 15px;
+      color: var(--ink-muted);
+      line-height: 1.5;
+      margin-bottom: 18px;
+    }
+
+    .slide-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 0;
+    }
+
+    /* Slide 1: Cover */
+    .slide-cover {
+      background:
+        radial-gradient(circle at 88% 18%, rgba(6, 182, 212, 0.16) 0%, transparent 42%),
+        radial-gradient(circle at 12% 85%, rgba(234, 88, 12, 0.14) 0%, transparent 45%),
+        linear-gradient(135deg, #ffffff 0%, #f1f6fb 100%);
+      justify-content: center;
+      padding: 48px 64px 80px;
+    }
+
+    .cover-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: #0f172a;
+      color: #f8fafc;
+      font-size: 13px;
+      font-weight: 600;
+      width: fit-content;
+      margin-bottom: 22px;
+    }
+
+    .cover-kicker .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--teal-bright);
+    }
+
+    .cover-title {
+      max-width: 860px;
+      margin-bottom: 16px;
+    }
+
+    .cover-title span.accent-amber {
+      color: var(--amber);
+    }
+
+    .cover-title span.accent-teal {
+      color: var(--teal);
+    }
+
+    .cover-desc {
+      max-width: 680px;
+      font-size: 17px;
+      color: var(--ink-muted);
+      line-height: 1.6;
+      margin-bottom: 32px;
+    }
+
+    .cover-cards {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      max-width: 920px;
+      margin-bottom: 28px;
+    }
+
+    .cover-card {
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+
+    .cover-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--teal-bright);
+    }
+
+    .cover-card-num {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 6px;
+    }
+
+    .cover-card h3 {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--ink);
+    }
+
+    .cover-card p {
+      font-size: 14px;
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+
+    .cover-hints {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--ink-light);
+    }
+
+    .kbd {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: #e2e8f0;
+      color: #1e293b;
+      font-weight: 700;
+      font-size: 12px;
+      margin-right: 4px;
+    }
+
+    /* Cards & Grids */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Slide 2: Interactive Scenario Tabs */
+    .tab-bar {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-muted);
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-family: var(--font);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--teal);
+      color: var(--teal);
+    }
+
+    .tab-btn.active {
+      background: var(--ink);
+      color: #ffffff;
+      border-color: var(--ink);
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.16);
+    }
+
+    .scenario-flow {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .flow-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      position: relative;
+    }
+
+    .flow-step {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 15px;
+    }
+
+    .flow-card h3 {
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .flow-card p, .flow-card li {
+      font-size: 14.5px;
+      line-height: 1.58;
+      color: var(--ink-muted);
+    }
+
+    .flow-card ul {
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .quote-banner {
+      margin-top: 16px;
+      padding: 14px 20px;
+      border-radius: var(--radius-sm);
+      background: linear-gradient(90deg, var(--teal-soft), #f0f9ff);
+      border-left: 4px solid var(--teal);
+      font-size: 14.5px;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* Slide 3: 8 Suggestions in 2 Columns */
+    .principle-group {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .group-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .group-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .group-head h3 {
+      font-size: 17px;
+      font-weight: 800;
+    }
+
+    .group-head small {
+      font-size: 13px;
+      color: var(--ink-light);
+    }
+
+    .principle-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .principle-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--surface-soft);
+      border: 1px solid transparent;
+      font-size: 14px;
+      line-height: 1.48;
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .principle-item:hover {
+      background: #ffffff;
+      border-color: var(--teal-bright);
+      transform: translateX(3px);
+    }
+
+    .principle-item.highlighted {
+      background: #fff7ed;
+      border-color: #fb923c;
+      box-shadow: 0 4px 12px rgba(234, 88, 12, 0.12);
+    }
+
+    .p-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    /* Slide 4: Hong Case Study */
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .kpi-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-light);
+    }
+
+    .kpi-value {
+      font-size: clamp(22px, 2.4vw, 30px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .kpi-sub {
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    .measure-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .measure-card::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+    }
+
+    .measure-card.m-work::after { background: var(--indigo); }
+    .measure-card.m-biz::after { background: var(--amber); }
+    .measure-card.m-save::after { background: var(--emerald); }
+
+    .measure-tag {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      width: fit-content;
+    }
+
+    .measure-card h3 {
+      font-size: 17px;
+      font-weight: 800;
+    }
+
+    .measure-card p {
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--ink-muted);
+    }
+
+    .measure-result {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 13.5px;
+      color: var(--ink-light);
+    }
+
+    .measure-result strong {
+      font-size: 18px;
+      color: var(--ink);
+    }
+
+    /* Slide 5: 12-Month Table */
+    .table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
+      overflow-x: auto;
+    }
+
+    table.plan-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      text-align: center;
+    }
+
+    table.plan-table th,
+    table.plan-table td {
+      border: 1px solid #cbd5e1;
+      padding: 9px 6px;
+      transition: background 0.25s ease, opacity 0.25s ease;
+    }
+
+    table.plan-table thead th {
+      background: #ffedd5;
+      color: #7c2d12;
+      font-weight: 800;
+    }
+
+    table.plan-table tbody td.col-goal {
+      background: #fff7ed;
+      font-weight: 700;
+      color: #9a3412;
+      width: 104px;
+      line-height: 1.35;
+    }
+
+    table.plan-table tbody td.col-method {
+      text-align: left;
+      padding: 9px 12px;
+      font-weight: 600;
+      width: 155px;
+      background: #ffffff;
+    }
+
+    table.plan-table td.empty-cell {
+      background: #e2e8f0;
+    }
+
+    table.plan-table td.val-cell {
+      background: #ffffff;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    table.plan-table td.total-cell {
+      background: #f8fafc;
+      font-weight: 800;
+      color: var(--teal);
+    }
+
+    table.plan-table tr.summary-row td {
+      background: #f1f5f9;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    table.plan-table tr.summary-row td.grand-total {
+      background: var(--emerald);
+      color: #ffffff;
+      font-size: 15px;
+    }
+
+    table.plan-table tr.dimmed td:not(.col-goal) {
+      opacity: 0.26;
+    }
+
+    table.plan-table tr.focused td.val-cell {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .table-insight {
+      margin-top: 14px;
+      padding: 13px 18px;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 14px;
+      color: var(--ink-muted);
+    }
+
+    .table-insight strong {
+      color: var(--ink);
+    }
+
+    /* Slide 6: Charts */
+    .chart-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .chart-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .chart-title {
+      font-size: 15.5px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .chart-sub {
+      font-size: 13px;
+      color: var(--ink-light);
+      margin-bottom: 12px;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      margin-top: 8px;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+    }
+
+    .swatch {
+      width: 11px;
+      height: 11px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    .bar-chart-svg {
+      width: 100%;
+      height: 235px;
+      overflow: visible;
+    }
+
+    .bar-rect {
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      cursor: pointer;
+    }
+
+    .bar-rect:hover {
+      opacity: 0.85;
+    }
+
+    .donut-wrap {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin: 6px 0 12px;
+    }
+
+    .eval-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: auto;
+    }
+
+    .eval-list li {
+      font-size: 13.5px;
+      line-height: 1.45;
+      color: var(--ink-muted);
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: var(--surface-soft);
+    }
+
+    .eval-list li strong {
+      color: var(--ink);
+    }
+
+    /* Slide 7: 5 Steps Process */
+    .steps-row {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .step-node {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 14px;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.22s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .step-node:hover {
+      transform: translateY(-4px);
+      border-color: var(--teal-bright);
+    }
+
+    .step-node.active {
+      border-color: var(--teal);
+      background: linear-gradient(180deg, #ecfeff 0%, #ffffff 100%);
+      box-shadow: 0 10px 24px rgba(14, 116, 144, 0.14);
+    }
+
+    .step-circle {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      background: var(--ink);
+      color: #fff;
+      font-weight: 800;
+      font-size: 16px;
+      display: grid;
+      place-items: center;
+    }
+
+    .step-node.active .step-circle {
+      background: var(--teal);
+    }
+
+    .step-node h3 {
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 1.3;
+    }
+
+    .step-node p {
+      font-size: 13px;
+      color: var(--ink-muted);
+      line-height: 1.45;
+    }
+
+    .step-detail {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--teal);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      box-shadow: var(--shadow-sm);
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .step-detail h4 {
+      font-size: 18px;
+      font-weight: 800;
+      margin-bottom: 6px;
+      color: var(--teal);
+    }
+
+    .step-detail p {
+      font-size: 14.5px;
+      line-height: 1.55;
+      color: var(--ink-muted);
+    }
+
+    .step-example-box {
+      background: var(--surface-soft);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--ink);
+    }
+
+    /* Slide 8: Interactive Calculator */
+    .calc-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .calc-inputs {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .slider-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .slider-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .slider-head span.val {
+      color: var(--teal);
+      font-weight: 800;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--teal);
+      cursor: pointer;
+    }
+
+    .calc-result {
+      background: linear-gradient(145deg, #0f172a 0%, #1e293b 100%);
+      color: #f8fafc;
+      border-radius: var(--radius);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-md);
+    }
+
+    .calc-result-label {
+      font-size: 13px;
+      color: #94a3b8;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-weight: 700;
+    }
+
+    .calc-big {
+      font-size: clamp(28px, 3vw, 40px);
+      font-weight: 800;
+      margin: 4px 0 8px;
+      color: #38bdf8;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      overflow: hidden;
+      margin: 12px 0;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #06b6d4, #10b981);
+      transition: width 0.3s ease;
+    }
+
+    .calc-breakdown {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 14px 0;
+    }
+
+    .calc-mini {
+      background: rgba(255, 255, 255, 0.07);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+
+    .calc-mini small {
+      display: block;
+      font-size: 11.5px;
+      color: #cbd5e1;
+      margin-bottom: 3px;
+    }
+
+    .calc-mini strong {
+      font-size: 15px;
+      color: #ffffff;
+    }
+
+    .calc-status {
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      line-height: 1.5;
+      font-weight: 500;
+    }
+
+    .calc-status.ok {
+      background: rgba(16, 185, 129, 0.18);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: #a7f3d0;
+    }
+
+    .calc-status.warn {
+      background: rgba(245, 158, 11, 0.18);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      color: #fde68a;
+    }
+
+    /* Slide 9: Closing */
+    .slide-closing {
+      background:
+        radial-gradient(circle at 15% 20%, rgba(6, 182, 212, 0.22) 0%, transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(234, 88, 12, 0.2) 0%, transparent 45%),
+        linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #f8fafc;
+      justify-content: center;
+      text-align: center;
+      align-items: center;
+      padding: 48px 64px 80px;
+    }
+
+    .slide-closing h1 {
+      color: #ffffff;
+      margin-bottom: 14px;
+    }
+
+    .closing-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      max-width: 860px;
+      width: 100%;
+      margin: 26px 0 30px;
+      text-align: left;
+    }
+
+    .closing-box {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      backdrop-filter: blur(8px);
+    }
+
+    .closing-box h3 {
+      font-size: 17px;
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: #38bdf8;
+    }
+
+    .closing-box.amber h3 {
+      color: #fb923c;
+    }
+
+    .closing-box p {
+      font-size: 14.5px;
+      line-height: 1.58;
+      color: #e2e8f0;
+    }
+
+    .thank-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 24px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      font-size: 15px;
+      font-weight: 600;
+      color: #ffffff;
+    }
+
+    /* Bottom Control Bar */
+    .controls {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 54px;
+      padding: 0 24px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 20;
+    }
+
+    .controls-left, .controls-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .ctrl-btn {
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--ink);
+      height: 34px;
+      padding: 0 12px;
+      border-radius: 10px;
+      font-family: var(--font);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.18s ease;
+    }
+
+    .ctrl-btn:hover {
+      background: var(--surface-soft);
+      border-color: var(--teal);
+      color: var(--teal);
+    }
+
+    .ctrl-btn.active {
+      background: var(--teal);
+      color: #ffffff;
+      border-color: var(--teal);
+    }
+
+    .ctrl-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .progress-bar-wrap {
+      flex: 1;
+      max-width: 340px;
+      margin: 0 18px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .slide-counter {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      min-width: 52px;
+      text-align: right;
+    }
+
+    .deck-progress {
+      flex: 1;
+      height: 6px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .deck-progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--amber), var(--teal-bright));
+      transition: width 0.32s ease;
+    }
+
+    /* Speaker Notes Drawer */
+    .notes-drawer {
+      position: absolute;
+      left: 24px;
+      right: 24px;
+      bottom: 66px;
+      background: rgba(15, 23, 42, 0.96);
+      color: #f1f5f9;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 16px;
+      padding: 16px 20px;
+      z-index: 30;
+      box-shadow: var(--shadow-lg);
+      transform: translateY(20px);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.24s ease;
+    }
+
+    .notes-drawer.open {
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .notes-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+      font-size: 12.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #38bdf8;
+    }
+
+    .notes-text {
+      font-size: 14px;
+      line-height: 1.6;
+      color: #e2e8f0;
+    }
+
+    /* Slide Overview Modal */
+    .overview-modal {
+      position: absolute;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.9);
+      backdrop-filter: blur(8px);
+      z-index: 40;
+      padding: 32px 44px;
+      display: none;
+      flex-direction: column;
+    }
+
+    .overview-modal.open {
+      display: flex;
+    }
+
+    .overview-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #ffffff;
+      margin-bottom: 20px;
+    }
+
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      overflow-y: auto;
+    }
+
+    .overview-item {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 14px;
+      padding: 16px 18px;
+      color: #f8fafc;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: left;
+    }
+
+    .overview-item:hover,
+    .overview-item.current {
+      background: rgba(6, 182, 212, 0.22);
+      border-color: #38bdf8;
+      transform: translateY(-2px);
+    }
+
+    .overview-item small {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: #38bdf8;
+      margin-bottom: 4px;
+    }
+
+    .overview-item strong {
+      font-size: 15px;
+      line-height: 1.4;
+      display: block;
+    }
+
+    /* Responsive adjustments for smaller screens */
+    @media (max-width: 1024px) {
+      .deck {
+        width: 100vw;
+        height: 100vh;
+        max-width: none;
+        max-height: none;
+        border-radius: 0;
+      }
+      .slide {
+        padding: 24px 24px 72px;
+      }
+      .grid-2, .grid-3, .scenario-flow, .kpi-strip, .chart-grid, .calc-grid, .steps-row, .step-detail, .cover-cards, .closing-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div class="deck" id="deck">
+
+      <!-- SLIDE 1: COVER -->
+      <section class="slide slide-cover active" data-title="Trang bìa: Tổng quan bài thuyết trình" data-notes="Chào thầy/cô và các bạn. Hôm nay mình/nhóm xin trình bày hai nội dung thực tế trong sách Hoạt động trải nghiệm, hướng nghiệp (Kết nối tri thức với cuộc sống): Hoạt động 3 về điều chỉnh cảm xúc & ứng xử giao tiếp, và Hoạt động 4 về lập kế hoạch phát triển tài chính cá nhân thông qua ví dụ của bạn Hồng.">
+        <div class="cover-kicker">
+          <span class="dot"></span>
+          Hoạt động trải nghiệm, hướng nghiệp · Kết nối tri thức với cuộc sống
+        </div>
+        <h1 class="cover-title">
+          <span class="accent-amber">Điều chỉnh cảm xúc</span> trong giao tiếp &amp;
+          <span class="accent-teal">Kế hoạch tài chính</span> cá nhân
+        </h1>
+        <p class="cover-desc">
+          Hai kĩ năng nền tảng giúp học sinh làm chủ bản thân: giữ bình tĩnh, ứng xử tinh tế trong mọi tình huống và biết lập kế hoạch gia tăng tài sản một cách khoa học, khả thi.
+        </p>
+
+        <div class="cover-cards">
+          <div class="cover-card" onclick="goToSlide(1)">
+            <div class="cover-card-num" style="color: var(--amber);">Hoạt động 3</div>
+            <h3>Điều chỉnh cảm xúc &amp; Ứng xử hợp lí</h3>
+            <p>Phân tích tình huống giao tiếp thực tế và 8 nguyên tắc kiểm soát cảm xúc, ứng xử tôn trọng, đúng mực.</p>
+          </div>
+          <div class="cover-card" onclick="goToSlide(3)">
+            <div class="cover-card-num" style="color: var(--teal);">Hoạt động 4</div>
+            <h3>Kế hoạch phát triển tài chính cá nhân</h3>
+            <p>Tìm hiểu kế hoạch tăng 5 triệu đồng/năm của bạn Hồng, biểu đồ 12 tháng và quy trình 5 bước tự lập kế hoạch.</p>
+          </div>
+        </div>
+
+        <div class="cover-hints">
+          <span><span class="kbd">←</span><span class="kbd">→</span> Chuyển slide</span>
+          <span><span class="kbd">F</span> Toàn màn hình</span>
+          <span><span class="kbd">N</span> Ghi chú thuyết trình</span>
+          <span><span class="kbd">G</span> Danh sách slide</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 2: HOẠT ĐỘNG 3 - CÂU 1 -->
+      <section class="slide" data-title="Hoạt động 3.1: Tình huống giao tiếp cụ thể" data-notes="Ở yêu cầu 1 của Hoạt động 3, chúng ta chia sẻ một tình huống giao tiếp thực tế mà bản thân đã điều chỉnh cảm xúc thành công. Bạn có thể bấm chuyển giữa Tình huống 1 (làm việc nhóm) hoặc Tình huống 2 (bị hiểu lầm trước lớp) tuỳ vào câu chuyện bạn muốn kể.">
+        <div class="slide-top">
+          <span class="badge badge-amber">Hoạt động 3 · Yêu cầu 1</span>
+          <span class="slide-meta">Điều chỉnh cảm xúc trong tình huống cụ thể</span>
+        </div>
+        <h2>Kể lại một tình huống giao tiếp thực tế</h2>
+        <p class="subtitle">Chọn một tình huống mẫu dưới đây để trình bày quá trình nhận diện, điều chỉnh cảm xúc và ứng xử hợp lí:</p>
+
+        <div class="slide-body">
+          <div class="tab-bar">
+            <button class="tab-btn active" onclick="selectScenario(0, this)">Tình huống 1: Bất đồng khi làm bài nhóm</button>
+            <button class="tab-btn" onclick="selectScenario(1, this)">Tình huống 2: Bị góp ý gay gắt trước lớp</button>
+          </div>
+
+          <div class="scenario-flow" id="scenarioFlow">
+            <!-- Populated by JS -->
+          </div>
+
+          <div class="quote-banner">
+            <strong style="color: var(--teal); white-space: nowrap;">Bài học rút ra:</strong>
+            <span id="scenarioLesson"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: HOẠT ĐỘNG 3 - CÂU 2 -->
+      <section class="slide" data-title="Hoạt động 3.2: 8 nguyên tắc điều chỉnh cảm xúc & ứng xử" data-notes="Từ tình huống thực tế, sang yêu cầu 2 chúng ta tổng hợp 8 gợi ý cốt lõi trong sách giáo khoa, chia thành 2 nhóm để dễ nhớ: 3 nguyên tắc quản trị cảm xúc bên trong bản thân và 5 nguyên tắc ứng xử hướng tới người cùng giao tiếp. Bạn có thể bấm vào từng ý để tô sáng khi đang nói.">
+        <div class="slide-top">
+          <span class="badge badge-amber">Hoạt động 3 · Yêu cầu 2</span>
+          <span class="slide-meta">Thảo luận cách điều chỉnh cảm xúc &amp; ứng xử</span>
+        </div>
+        <h2>8 nguyên tắc điều chỉnh cảm xúc và ứng xử hợp lí</h2>
+        <p class="subtitle">Bấm vào từng nguyên tắc để nhấn mạnh khi trình bày (chia làm 2 trụ cột: Nội tâm &amp; Tương tác):</p>
+
+        <div class="slide-body">
+          <div class="grid-2">
+            <div class="principle-group">
+              <div class="group-head">
+                <div class="group-icon" style="background: var(--amber-soft); color: var(--amber);">🧠</div>
+                <div>
+                  <h3>1. Làm chủ cảm xúc bản thân</h3>
+                  <small>Kiểm soát từ bên trong trước khi phản hồi</small>
+                </div>
+              </div>
+              <ul class="principle-list">
+                <li class="principle-item" onclick="toggleHighlight(this)">
+                  <span class="p-num">1</span>
+                  <span><strong>Nhận biết</strong> được cảm xúc của bản thân trong tình huống (đang giận, lo lắng, tự ái hay vui vẻ).</span>
+                </li>
+                <li class="principle-item" onclick="toggleHighlight(this)">
+                  <span class="p-num">2</span>
+                  <span><strong>Điều chỉnh cảm xúc</strong>, không để cảm xúc của bản thân vượt ra khỏi tầm kiểm soát.</span>
+                </li>
+                <li class="principle-item" onclick="toggleHighlight(this)">
+                  <span class="p-num">3</span>
+                  <span><strong>Giữ lại cảm xúc tích cực</strong>, chuyển hoá và loại trừ cảm xúc tiêu cực; không để cảm xúc tiêu cực chi phối hành động, lời nói của bản thân.</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="principle-group">
+              <div class="group-head">
+                <div class="group-icon" style="background: var(--teal-soft); color: var(--teal);">🤝</div>
+                <div>
+                  <h3>2. Ứng xử hợp lí với người đối diện</h3>
+                  <small>Linh hoạt theo đối tượng và hoàn cảnh giao tiếp</small>
+                </div>
+              </div>
+              <ul class="principle-list">
+                <li class="principle-item" onclick="toggleHighlight(this)">
+                  <span class="p-num">4</span>
+                  <span>Lựa chọn cách ứng xử phù hợp theo nguyên tắc <strong>tôn trọng người cùng giao tiếp</strong>.</span>
+                </li>
+                <li class="principle-item" onclick="toggleHighlight(this)">
+                  <span class="p-num">5</span>
+                  <span>Chú ý đến <strong>đặc điểm của người cùng giao tiếp</strong> và <strong>bối cảnh giao tiếp</strong>.</span>
+                </li>
+                <li class="principle-item" onclick="toggleHighlight(this)">
+                  <span class="p-num">6</span>
+                  <span><strong>Đặt mình vào vị trí</strong> của người cùng giao tiếp để hiểu cảm xúc của họ và có ứng xử phù hợp.</span>
+                </li>
+                <li class="principle-item" onclick="toggleHighlight(this)">
+                  <span class="p-num">7</span>
+                  <span>Thể hiện <strong>thái độ, lời nói, hành vi</strong> giao tiếp đúng mực.</span>
+                </li>
+                <li class="principle-item" onclick="toggleHighlight(this)">
+                  <span class="p-num">8</span>
+                  <span>Quan tâm đến việc <strong>đem lại cảm xúc tích cực</strong> cho người cùng giao tiếp.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: HOẠT ĐỘNG 4 - CÂU 1 BỐI CẢNH -->
+      <section class="slide" data-title="Hoạt động 4.1: Phân tích kế hoạch của bạn Hồng" data-notes="Chuyển sang Hoạt động 4: Tìm hiểu kế hoạch phát triển tài chính cá nhân qua ví dụ của bạn Hồng. Điểm rất thông minh ở đây là Hồng không bỏ tất cả tiền vào một chỗ mà chia 5 triệu gốc thành 2 triệu gửi tiết kiệm an toàn và 3 triệu quay vòng kinh doanh hoa dịp lễ, kết hợp thêm sức lao động bằng việc làm thêm dịp hè.">
+        <div class="slide-top">
+          <span class="badge badge-teal">Hoạt động 4 · Yêu cầu 1</span>
+          <span class="slide-meta">Nghiên cứu tình huống bạn Hồng (2022 – 2023)</span>
+        </div>
+        <h2>Kế hoạch phát triển tài chính của bạn Hồng</h2>
+        <p class="subtitle">Phân bổ hợp lí nguồn vốn gốc 5.000.000 đồng kết hợp 3 biện pháp gia tăng thu nhập trong 1 năm:</p>
+
+        <div class="slide-body">
+          <div class="kpi-strip">
+            <div class="kpi-card">
+              <span class="kpi-label">Tài sản gốc (năm 2022)</span>
+              <span class="kpi-value" style="color: var(--ink);">5.000.000 đ</span>
+              <span class="kpi-sub">Chia 2 triệu tiết kiệm + 3 triệu vốn kinh doanh</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Mục tiêu tài sản (năm 2023)</span>
+              <span class="kpi-value" style="color: var(--teal);">10.000.000 đ</span>
+              <span class="kpi-sub">Tăng gấp đôi tài sản trong thời hạn 12 tháng</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Cần gia tăng thêm</span>
+              <span class="kpi-value" style="color: var(--amber);">+5.000.000 đ</span>
+              <span class="kpi-sub">Dự kiến thực đạt: <strong style="color: var(--emerald);">5.050.000 đ (101%)</strong></span>
+            </div>
+          </div>
+
+          <div class="grid-3">
+            <div class="measure-card m-work">
+              <span class="measure-tag" style="background: var(--indigo-soft); color: var(--indigo);">Biện pháp 1 · Sức lao động</span>
+              <h3>Làm thêm dịp nghỉ hè</h3>
+              <p>Tận dụng thời gian rảnh tháng 7 và tháng 8 khi nghỉ hè để làm thêm, không ảnh hưởng đến lịch học chính khoá.</p>
+              <div class="measure-result">
+                <span>Vốn bỏ ra: 0 đ</span>
+                <strong style="color: var(--indigo);">+3,70 tr</strong>
+              </div>
+            </div>
+
+            <div class="measure-card m-biz">
+              <span class="measure-tag" style="background: var(--amber-soft); color: var(--amber);">Biện pháp 2 · Vốn 3.000.000 đ</span>
+              <h3>Kinh doanh hoa dịp lễ, Tết</h3>
+              <p>Dùng 3 triệu đồng làm vốn nhập hoa bán vào các dịp cao điểm trong năm (T1, T2, T3, T10), thu lãi đều 0,3 triệu/đợt.</p>
+              <div class="measure-result">
+                <span>4 đợt × 0,3 tr</span>
+                <strong style="color: var(--amber);">+1,20 tr</strong>
+              </div>
+            </div>
+
+            <div class="measure-card m-save">
+              <span class="measure-tag" style="background: var(--emerald-soft); color: var(--emerald);">Biện pháp 3 · Vốn 2.000.000 đ</span>
+              <h3>Gửi tiết kiệm nhàn rỗi</h3>
+              <p>Gửi 2 triệu đồng kì hạn 1 năm với lãi suất 7,5%/năm — kênh an toàn, sinh lời thụ động nhận lãi vào cuối năm (T12).</p>
+              <div class="measure-result">
+                <span>2 tr × 7,5%/năm</span>
+                <strong style="color: var(--emerald);">+0,15 tr</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 5: HOẠT ĐỘNG 4 - BẢNG 12 THÁNG -->
+      <section class="slide" data-title="Hoạt động 4.1: Bảng kế hoạch tài chính 12 tháng" data-notes="Đây là bảng kế hoạch phát triển tài chính chi tiết 12 tháng của bạn Hồng trong sách giáo khoa (đơn vị triệu đồng). Bạn có thể bấm vào các nút lọc phía trên để giải thích riêng từng dòng thu nhập cho cả lớp dễ theo dõi.">
+        <div class="slide-top">
+          <span class="badge badge-teal">Hoạt động 4 · Bảng số liệu SGK</span>
+          <span class="slide-meta">Đơn vị tính: Triệu đồng</span>
+        </div>
+        <h2>Kế hoạch phát triển tài chính cá nhân của Hồng</h2>
+
+        <div class="slide-body">
+          <div class="tab-bar" style="margin-bottom: 12px;">
+            <button class="tab-btn active" onclick="filterTable('all', this)">Tất cả biện pháp</button>
+            <button class="tab-btn" onclick="filterTable('work', this)">Làm thêm (3,7 tr)</button>
+            <button class="tab-btn" onclick="filterTable('biz', this)">Kinh doanh hoa (1,2 tr)</button>
+            <button class="tab-btn" onclick="filterTable('save', this)">Gửi tiết kiệm (0,15 tr)</button>
+          </div>
+
+          <div class="table-wrap">
+            <table class="plan-table" id="planTable">
+              <thead>
+                <tr>
+                  <th rowspan="2">Mục tiêu</th>
+                  <th rowspan="2">Biện pháp</th>
+                  <th colspan="13">Kết quả (Đơn vị: Triệu đồng)</th>
+                </tr>
+                <tr>
+                  <th>T1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th>
+                  <th>7</th><th>8</th><th>9</th><th>10</th><th>11</th><th>12</th>
+                  <th>Tổng</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-row="work">
+                  <td rowspan="3" class="col-goal">Gia tăng<br />5 triệu<br />đồng/năm</td>
+                  <td class="col-method">Tiền thu được từ làm thêm</td>
+                  <td class="empty-cell"></td><td class="empty-cell"></td><td class="empty-cell"></td>
+                  <td class="empty-cell"></td><td class="empty-cell"></td><td class="empty-cell"></td>
+                  <td class="val-cell">1,7</td><td class="val-cell">2,0</td>
+                  <td class="empty-cell"></td><td class="empty-cell"></td><td class="empty-cell"></td><td class="empty-cell"></td>
+                  <td class="total-cell">3,7</td>
+                </tr>
+                <tr data-row="biz">
+                  <td class="col-method">Tiền lãi từ kinh doanh</td>
+                  <td class="val-cell">0,3</td><td class="val-cell">0,3</td><td class="val-cell">0,3</td>
+                  <td class="empty-cell"></td><td class="empty-cell"></td><td class="empty-cell"></td>
+                  <td class="empty-cell"></td><td class="empty-cell"></td><td class="empty-cell"></td>
+                  <td class="val-cell">0,3</td><td class="empty-cell"></td><td class="empty-cell"></td>
+                  <td class="total-cell">1,2</td>
+                </tr>
+                <tr data-row="save">
+                  <td class="col-method">Tiền lãi gửi tiết kiệm</td>
+                  <td class="empty-cell"></td><td class="empty-cell"></td><td class="empty-cell"></td>
+                  <td class="empty-cell"></td><td class="empty-cell"></td><td class="empty-cell"></td>
+                  <td class="empty-cell"></td><td class="empty-cell"></td><td class="empty-cell"></td>
+                  <td class="empty-cell"></td><td class="empty-cell"></td><td class="val-cell">0,15</td>
+                  <td class="total-cell">0,15</td>
+                </tr>
+                <tr class="summary-row" data-row="summary">
+                  <td colspan="2" style="text-align: left; padding-left: 14px;">Số tiền gia tăng trong 12 tháng</td>
+                  <td>0,3</td><td>0,3</td><td>0,3</td>
+                  <td class="empty-cell"></td><td class="empty-cell"></td><td class="empty-cell"></td>
+                  <td>1,7</td><td>2,0</td><td class="empty-cell"></td>
+                  <td>0,3</td><td class="empty-cell"></td><td>0,15</td>
+                  <td class="grand-total">5,05</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="table-insight" id="tableInsight">
+            <div>
+              <strong>Tổng quan:</strong> Tổng tiền gia tăng đạt <strong>5,05 triệu đồng</strong>, vượt nhẹ mục tiêu 5,0 triệu đồng (+0,05 triệu làm khoản dự phòng).
+            </div>
+            <span class="badge badge-emerald">Đạt 101% mục tiêu</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 6: BIỂU ĐỒ & ĐÁNH GIÁ -->
+      <section class="slide" data-title="Hoạt động 4.1: Biểu đồ dòng tiền & Đánh giá kế hoạch" data-notes="Khi chuyển bảng số liệu thành biểu đồ, ta thấy rất rõ 2 điểm: Thứ nhất, nguồn thu chủ lực đến từ làm thêm dịp hè (chiếm tới 73,3%) nên rủi ro mất vốn thấp. Thứ hai, các tháng học chính khoá nặng (T4, T5, T6, T9, T11) Hồng không ôm đồm làm thêm để tập trung thi cử và học tập.">
+        <div class="slide-top">
+          <span class="badge badge-teal">Hoạt động 4 · Phân tích trực quan</span>
+          <span class="slide-meta">Biểu đồ dòng tiền 12 tháng &amp; cơ cấu nguồn thu</span>
+        </div>
+        <h2>Vì sao kế hoạch của Hồng hợp lí và khả thi?</h2>
+
+        <div class="slide-body">
+          <div class="chart-grid">
+            <div class="chart-card">
+              <div class="chart-title">Số tiền gia tăng theo từng tháng (Triệu đồng)</div>
+              <div class="chart-sub">Tập trung mạnh vào mùa hè (T7–T8) và các dịp lễ lớn (T1, T2, T3, T10)</div>
+              <svg class="bar-chart-svg" id="barChart" viewBox="0 0 560 235" aria-label="Biểu đồ thu nhập 12 tháng"></svg>
+              <div class="legend">
+                <span class="legend-item"><span class="swatch" style="background: #4f46e5;"></span>Làm thêm (3,7 tr)</span>
+                <span class="legend-item"><span class="swatch" style="background: #ea580c;"></span>Kinh doanh (1,2 tr)</span>
+                <span class="legend-item"><span class="swatch" style="background: #059669;"></span>Tiết kiệm (0,15 tr)</span>
+              </div>
+            </div>
+
+            <div class="chart-card">
+              <div class="chart-title">Cơ cấu nguồn gia tăng (Tổng 5,05 tr)</div>
+              <div class="chart-sub">Phân bổ rủi ro an toàn, phù hợp lứa tuổi học sinh</div>
+
+              <div class="donut-wrap">
+                <svg width="116" height="116" viewBox="0 0 120 120">
+                  <circle cx="60" cy="60" r="44" fill="none" stroke="#e2e8f0" stroke-width="18"></circle>
+                  <!-- Work 73.27% -> 202.56 of 276.46 -->
+                  <circle cx="60" cy="60" r="44" fill="none" stroke="#4f46e5" stroke-width="18"
+                    stroke-dasharray="202.56 276.46" stroke-dashoffset="0" transform="rotate(-90 60 60)"></circle>
+                  <!-- Biz 23.76% -> 65.69 -->
+                  <circle cx="60" cy="60" r="44" fill="none" stroke="#ea580c" stroke-width="18"
+                    stroke-dasharray="65.69 276.46" stroke-dashoffset="-202.56" transform="rotate(-90 60 60)"></circle>
+                  <!-- Save 2.97% -> 8.21 -->
+                  <circle cx="60" cy="60" r="44" fill="none" stroke="#059669" stroke-width="18"
+                    stroke-dasharray="8.21 276.46" stroke-dashoffset="-268.25" transform="rotate(-90 60 60)"></circle>
+                  <text x="60" y="57" text-anchor="middle" font-size="16" font-weight="800" fill="#0f172a">5,05</text>
+                  <text x="60" y="73" text-anchor="middle" font-size="10.5" font-weight="600" fill="#64748b">triệu đ</text>
+                </svg>
+
+                <div style="display: flex; flex-direction: column; gap: 6px; font-size: 13.5px;">
+                  <div><strong style="color: #4f46e5;">73,3%</strong> · Làm thêm (3,7 tr)</div>
+                  <div><strong style="color: #ea580c;">23,8%</strong> · Kinh doanh (1,2 tr)</div>
+                  <div><strong style="color: #059669;">3,0%</strong> · Tiết kiệm (0,15 tr)</div>
+                </div>
+              </div>
+
+              <ul class="eval-list">
+                <li><strong>Đa dạng hoá nguồn thu:</strong> Kết hợp lao động, kinh doanh nhỏ và tiết kiệm an toàn.</li>
+                <li><strong>Không ảnh hưởng học tập:</strong> Nghỉ hẳn các tháng thi cử (T4–T6, T9, T11).</li>
+                <li><strong>Có biên độ an toàn:</strong> Dự tính 5,05 triệu &gt; mục tiêu 5,0 triệu.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 7: HOẠT ĐỘNG 4 - CÂU 2 (5 BƯỚC) -->
+      <section class="slide" data-title="Hoạt động 4.2: Quy trình 5 bước lập kế hoạch tài chính" data-notes="Sang yêu cầu 2 của Hoạt động 4: Thảo luận về cách lập kế hoạch phát triển tài chính phù hợp cho bản thân. Sách giáo khoa gợi ý đúng 5 bước tuần tự. Bạn hãy bấm lần lượt từ Bước 1 đến Bước 5 để hiển thị câu hỏi định hướng và ví dụ áp dụng cụ thể.">
+        <div class="slide-top">
+          <span class="badge badge-indigo">Hoạt động 4 · Yêu cầu 2</span>
+          <span class="slide-meta">Thảo luận cách lập kế hoạch tài chính cá nhân</span>
+        </div>
+        <h2>Quy trình 5 bước lập kế hoạch phát triển tài chính</h2>
+        <p class="subtitle">Bấm vào từng bước để xem chi tiết cách thực hiện và ví dụ áp dụng cho học sinh:</p>
+
+        <div class="slide-body">
+          <div class="steps-row" id="stepsRow">
+            <!-- Populated by JS -->
+          </div>
+
+          <div class="step-detail" id="stepDetail">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 8: INTERACTIVE SIMULATOR -->
+      <section class="slide" data-title="Thực hành tương tác: Tự lập kế hoạch tài chính" data-notes="Đây là phần tương tác trực tiếp ngay trên lớp: mình có thể mời một bạn nêu mục tiêu tài chính năm tới, sau đó kéo thanh trượt để kiểm tra ngay xem các biện pháp dự kiến đã đủ đạt mục tiêu hay cần điều chỉnh thêm.">
+        <div class="slide-top">
+          <span class="badge badge-emerald">Thực hành tương tác tại lớp</span>
+          <span class="slide-meta">Mô phỏng thử kế hoạch tài chính 1 năm của bạn</span>
+        </div>
+        <h2>Thử xây dựng kế hoạch tài chính của riêng bạn</h2>
+        <p class="subtitle">Điều chỉnh các thông số bên trái để xem kết quả cân đối mục tiêu ngay lập tức (mặc định là số liệu của Hồng):</p>
+
+        <div class="slide-body">
+          <div class="calc-grid">
+            <div class="calc-inputs">
+              <div class="slider-field">
+                <div class="slider-head">
+                  <span>Mục tiêu số tiền cần gia tăng / năm</span>
+                  <span class="val" id="outGoal">5,00 triệu đ</span>
+                </div>
+                <input type="range" id="inGoal" min="1" max="15" step="0.5" value="5" oninput="updateCalc()" />
+              </div>
+
+              <div class="slider-field">
+                <div class="slider-head">
+                  <span>Thu nhập dự kiến từ làm thêm (cả năm)</span>
+                  <span class="val" id="outWork">3,70 triệu đ</span>
+                </div>
+                <input type="range" id="inWork" min="0" max="10" step="0.1" value="3.7" oninput="updateCalc()" />
+              </div>
+
+              <div class="slider-field">
+                <div class="slider-head">
+                  <span>Tiền lãi dự kiến từ kinh doanh (cả năm)</span>
+                  <span class="val" id="outBiz">1,20 triệu đ</span>
+                </div>
+                <input type="range" id="inBiz" min="0" max="6" step="0.1" value="1.2" oninput="updateCalc()" />
+              </div>
+
+              <div class="slider-field">
+                <div class="slider-head">
+                  <span>Số tiền gửi tiết kiệm (lãi suất 7,5%/năm)</span>
+                  <span class="val" id="outSave">2,00 triệu đ</span>
+                </div>
+                <input type="range" id="inSave" min="0" max="10" step="0.5" value="2" oninput="updateCalc()" />
+              </div>
+
+              <div style="display: flex; gap: 10px; margin-top: 4px;">
+                <button class="tab-btn" onclick="resetCalcHong()">Khôi phục mẫu bạn Hồng</button>
+                <button class="tab-btn" onclick="presetStudent()">Mẫu học sinh vốn nhỏ (2 tr)</button>
+              </div>
+            </div>
+
+            <div class="calc-result">
+              <div>
+                <div class="calc-result-label">Tổng số tiền gia tăng dự kiến</div>
+                <div class="calc-big" id="resTotal">5,05 triệu đ</div>
+                <div style="display: flex; justify-content: space-between; font-size: 13.5px; color: #cbd5e1;">
+                  <span>Mức hoàn thành mục tiêu</span>
+                  <strong id="resPct" style="color: #34d399;">101%</strong>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill" id="resBar" style="width: 100%;"></div>
+                </div>
+              </div>
+
+              <div class="calc-breakdown">
+                <div class="calc-mini">
+                  <small>Làm thêm</small>
+                  <strong id="bdWork">3,70 tr</strong>
+                </div>
+                <div class="calc-mini">
+                  <small>Kinh doanh</small>
+                  <strong id="bdBiz">1,20 tr</strong>
+                </div>
+                <div class="calc-mini">
+                  <small>Lãi tiết kiệm</small>
+                  <strong id="bdSave">0,15 tr</strong>
+                </div>
+              </div>
+
+              <div class="calc-status ok" id="resStatus">
+                Kế hoạch vượt mục tiêu +0,05 triệu đ! Bạn đã cân đối tốt các nguồn thu và có khoản dự phòng an toàn.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 9: CLOSING -->
+      <section class="slide slide-closing" data-title="Tổng kết & Lời cảm ơn" data-notes="Tóm lại, bài học hôm nay nhắc chúng ta hai điều rất thiết thực: làm chủ cảm xúc để xây dựng những mối quan hệ lành mạnh, và làm chủ kế hoạch tài chính từ sớm để hướng tới tự lập. Cảm ơn thầy/cô và các bạn đã lắng nghe, rất mong nhận được góp ý và câu hỏi thảo luận!">
+        <span class="badge" style="background: rgba(56, 189, 248, 0.16); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.35); margin-bottom: 18px;">
+          Tổng kết bài thuyết trình
+        </span>
+        <h1>Làm chủ cảm xúc · Làm chủ tài chính</h1>
+        <p style="max-width: 650px; font-size: 16px; color: #cbd5e1; line-height: 1.6;">
+          Hai kĩ năng song hành giúp mỗi học sinh trưởng thành, tự tin và chủ động kiến tạo tương lai.
+        </p>
+
+        <div class="closing-grid">
+          <div class="closing-box amber">
+            <h3>Hoạt động 3 · Giao tiếp văn minh</h3>
+            <p>Nhận diện kịp thời cảm xúc, loại trừ phản ứng tiêu cực, đặt mình vào vị trí người đối diện để luôn ứng xử tôn trọng và lan toả năng lượng tích cực.</p>
+          </div>
+          <div class="closing-box">
+            <h3>Hoạt động 4 · Tài chính chủ động</h3>
+            <p>Đặt mục tiêu rõ ràng, chọn biện pháp phù hợp điều kiện bản thân, tính toán cân đối theo từng tháng và luôn rà soát, điều chỉnh kịp thời.</p>
+          </div>
+        </div>
+
+        <div class="thank-pill">
+          Cảm ơn thầy/cô và các bạn đã lắng nghe! · Mời đặt câu hỏi &amp; thảo luận
+        </div>
+      </section>
+
+      <!-- SPEAKER NOTES DRAWER -->
+      <div class="notes-drawer" id="notesDrawer">
+        <div class="notes-head">
+          <span>Ghi chú người thuyết trình (Phím N để ẩn/hiện)</span>
+          <span id="notesSlideTitle"></span>
+        </div>
+        <div class="notes-text" id="notesText"></div>
+      </div>
+
+      <!-- OVERVIEW MODAL -->
+      <div class="overview-modal" id="overviewModal">
+        <div class="overview-head">
+          <h3 style="font-size: 20px; font-weight: 800;">Tổng quan tất cả slide (Bấm để chuyển nhanh)</h3>
+          <button class="ctrl-btn" onclick="toggleOverview()">Đóng (Esc)</button>
+        </div>
+        <div class="overview-grid" id="overviewGrid"></div>
+      </div>
+
+      <!-- CONTROLS BAR -->
+      <div class="controls">
+        <div class="controls-left">
+          <button class="ctrl-btn" id="btnPrev" onclick="prevSlide()">← Trước</button>
+          <button class="ctrl-btn" id="btnNext" onclick="nextSlide()">Tiếp →</button>
+        </div>
+
+        <div class="progress-bar-wrap">
+          <div class="deck-progress">
+            <div class="deck-progress-fill" id="deckProgressFill" style="width: 11%;"></div>
+          </div>
+          <span class="slide-counter" id="slideCounter">1 / 9</span>
+        </div>
+
+        <div class="controls-right">
+          <button class="ctrl-btn" id="btnNotes" onclick="toggleNotes()">Ghi chú (N)</button>
+          <button class="ctrl-btn" id="btnOverview" onclick="toggleOverview()">Mục lục (G)</button>
+          <button class="ctrl-btn" id="btnFull" onclick="toggleFullscreen()">Toàn màn hình (F)</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    /* ===========================
+       SLIDE NAVIGATION ENGINE
+    =========================== */
+    const slides = Array.from(document.querySelectorAll(".slide"));
+    let currentIndex = 0;
+
+    function updateDeck() {
+      slides.forEach((s, idx) => {
+        s.classList.remove("active", "prev");
+        if (idx === currentIndex) {
+          s.classList.add("active");
+        } else if (idx < currentIndex) {
+          s.classList.add("prev");
+        }
+      });
+
+      document.getElementById("slideCounter").textContent = `${currentIndex + 1} / ${slides.length}`;
+      const pct = ((currentIndex + 1) / slides.length) * 100;
+      document.getElementById("deckProgressFill").style.width = `${pct}%`;
+
+      document.getElementById("btnPrev").disabled = currentIndex === 0;
+      document.getElementById("btnNext").disabled = currentIndex === slides.length - 1;
+
+      const activeSlide = slides[currentIndex];
+      document.getElementById("notesSlideTitle").textContent = activeSlide.dataset.title || "";
+      document.getElementById("notesText").textContent = activeSlide.dataset.notes || "";
+
+      renderOverview();
+    }
+
+    function goToSlide(idx) {
+      if (idx < 0 || idx >= slides.length) return;
+      currentIndex = idx;
+      updateDeck();
+    }
+
+    function nextSlide() {
+      if (currentIndex < slides.length - 1) goToSlide(currentIndex + 1);
+    }
+
+    function prevSlide() {
+      if (currentIndex > 0) goToSlide(currentIndex - 1);
+    }
+
+    function toggleNotes() {
+      const drawer = document.getElementById("notesDrawer");
+      const btn = document.getElementById("btnNotes");
+      const open = drawer.classList.toggle("open");
+      btn.classList.toggle("active", open);
+    }
+
+    function toggleOverview() {
+      const modal = document.getElementById("overviewModal");
+      modal.classList.toggle("open");
+    }
+
+    function renderOverview() {
+      const grid = document.getElementById("overviewGrid");
+      grid.innerHTML = slides.map((s, i) => `
+        <button class="overview-item ${i === currentIndex ? "current" : ""}" onclick="goToSlide(${i}); toggleOverview();">
+          <small>Slide ${i + 1}</small>
+          <strong>${s.dataset.title || "Slide " + (i + 1)}</strong>
+        </button>
+      `).join("");
+    }
+
+    function toggleFullscreen() {
+      const el = document.documentElement;
+      if (!document.fullscreenElement) {
+        if (el.requestFullscreen) el.requestFullscreen();
+      } else {
+        if (document.exitFullscreen) document.exitFullscreen();
+      }
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.target.tagName === "INPUT") return;
+      if (e.key === "ArrowRight" || e.key === "PageDown" || e.key === " ") {
+        e.preventDefault();
+        nextSlide();
+      } else if (e.key === "ArrowLeft" || e.key === "PageUp") {
+        e.preventDefault();
+        prevSlide();
+      } else if (e.key === "Home") {
+        goToSlide(0);
+      } else if (e.key === "End") {
+        goToSlide(slides.length - 1);
+      } else if (e.key.toLowerCase() === "n") {
+        toggleNotes();
+      } else if (e.key.toLowerCase() === "g") {
+        toggleOverview();
+      } else if (e.key.toLowerCase() === "f") {
+        toggleFullscreen();
+      } else if (e.key === "Escape") {
+        document.getElementById("overviewModal").classList.remove("open");
+        document.getElementById("notesDrawer").classList.remove("open");
+        document.getElementById("btnNotes").classList.remove("active");
+      }
+    });
+
+    /* ===========================
+       SLIDE 2: SCENARIO SWITCHER
+    =========================== */
+    const scenarios = [
+      {
+        steps: [
+          {
+            num: "1",
+            bg: "#fff7ed", color: "#ea580c",
+            title: "Tình huống phát sinh",
+            body: "Khi chuẩn bị bài thuyết trình nhóm, một bạn nộp phần nội dung sát giờ và phản bác gay gắt khi nhóm góp ý chỉnh sửa bố cục."
+          },
+          {
+            num: "2",
+            bg: "#ecfeff", color: "#0e7490",
+            title: "Nhận diện & Điều chỉnh cảm xúc",
+            list: [
+              "Nhận ra bản thân đang bực bội và dễ nổi nóng.",
+              "Hít thở sâu 5 giây, tạm dừng tranh cãi để tránh nói lời tổn thương.",
+              "Đặt mình vào vị trí bạn: có thể bạn đang áp lực bài kiểm tra môn khác."
+            ]
+          },
+          {
+            num: "3",
+            bg: "#ecfdf5", color: "#059669",
+            title: "Ứng xử hợp lí & Kết quả",
+            list: [
+              "Ghi nhận điểm tốt trong phần làm của bạn trước khi đề xuất chỉnh sửa.",
+              "Dùng giọng bình tĩnh, tôn trọng: “Phần số liệu bạn làm rất kĩ, mình gộp thêm biểu đồ cho dễ nhìn nhé”.",
+              "Kết quả: Bạn vui vẻ hợp tác, cả nhóm hoàn thành bài đúng hạn và đạt điểm cao."
+            ]
+          }
+        ],
+        lesson: "Một nhịp dừng lại để hạ nhiệt cảm xúc giúp cuộc trao đổi chuyển từ đối đầu sang hợp tác cùng giải quyết vấn đề."
+      },
+      {
+        steps: [
+          {
+            num: "1",
+            bg: "#fff7ed", color: "#ea580c",
+            title: "Tình huống phát sinh",
+            body: "Trong giờ sinh hoạt lớp, bạn lớp trưởng hiểu nhầm rằng mình chưa hoàn thành nhiệm vụ trực nhật và phê bình khá gay gắt trước cả lớp."
+          },
+          {
+            num: "2",
+            bg: "#ecfeff", color: "#0e7490",
+            title: "Nhận diện & Điều chỉnh cảm xúc",
+            list: [
+              "Cảm thấy ấm ức, xấu hổ và muốn cãi lại ngay lập tức.",
+              "Nhắc bản thân giữ bình tĩnh: to tiếng trước lớp chỉ khiến không khí căng thẳng hơn.",
+              "Tập trung vào mục tiêu làm rõ sự việc thay vì công kích cá nhân."
+            ]
+          },
+          {
+            num: "3",
+            bg: "#ecfdf5", color: "#059669",
+            title: "Ứng xử hợp lí & Kết quả",
+            list: [
+              "Xin phép phát biểu lễ phép, trình bày ngắn gọn bằng chứng (ảnh chụp/xác nhận của bạn trực cùng).",
+              "Giữ thái độ điềm tĩnh, không mỉa mai khi lớp trưởng nhận ra nhầm lẫn.",
+              "Kết quả: Lớp trưởng chủ động xin lỗi, mối quan hệ trong lớp càng thêm tin tưởng và tôn trọng."
+            ]
+          }
+        ],
+        lesson: "Kiểm soát tốt thái độ và lời nói lúc bị hiểu lầm là cách thuyết phục và giữ gìn uy tín hiệu quả nhất."
+      }
+    ];
+
+    function selectScenario(idx, btn) {
+      if (btn) {
+        btn.parentElement.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+      }
+      const sc = scenarios[idx];
+      const flow = document.getElementById("scenarioFlow");
+      flow.innerHTML = sc.steps.map(st => `
+        <div class="flow-card">
+          <div class="flow-step" style="background: ${st.bg}; color: ${st.color};">${st.num}</div>
+          <h3>${st.title}</h3>
+          ${st.body ? `<p>${st.body}</p>` : `<ul>${st.list.map(i => `<li>${i}</li>`).join("")}</ul>`}
+        </div>
+      `).join("");
+      document.getElementById("scenarioLesson").textContent = sc.lesson;
+    }
+
+    /* ===========================
+       SLIDE 3: HIGHLIGHT PRINCIPLE
+    =========================== */
+    function toggleHighlight(el) {
+      el.classList.toggle("highlighted");
+    }
+
+    /* ===========================
+       SLIDE 5: TABLE FILTER
+    =========================== */
+    const tableInsights = {
+      all: {
+        text: "<strong>Tổng quan:</strong> Tổng tiền gia tăng đạt <strong>5,05 triệu đồng</strong>, vượt nhẹ mục tiêu 5,0 triệu đồng (+0,05 triệu làm khoản dự phòng).",
+        badge: "Đạt 101% mục tiêu"
+      },
+      work: {
+        text: "<strong>Làm thêm dịp nghỉ hè (T7: 1,7 tr; T8: 2,0 tr):</strong> Tạo ra <strong>3,7 triệu đồng (73,3% tổng thu)</strong> mà không cần vốn và không ảnh hưởng việc học.",
+        badge: "Nguồn thu chủ lực"
+      },
+      biz: {
+        text: "<strong>Kinh doanh hoa (T1, T2, T3, T10 — mỗi đợt lãi 0,3 tr):</strong> Tận dụng 3 triệu vốn vào Tết, 14/2, 8/3 và 20/10 — tổng lãi <strong>1,2 triệu đồng (40% trên vốn)</strong>.",
+        badge: "Vốn quay vòng hiệu quả"
+      },
+      save: {
+        text: "<strong>Gửi tiết kiệm 2 triệu (lãi 7,5%/năm):</strong> Nhận lãi cuối kì vào T12 là <strong>0,15 triệu đồng</strong> — giữ an toàn vốn gốc và tạo thói quen tích luỹ.",
+        badge: "An toàn · Thụ động"
+      }
+    };
+
+    function filterTable(type, btn) {
+      btn.parentElement.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+
+      const rows = document.querySelectorAll("#planTable tbody tr");
+      rows.forEach(r => {
+        const key = r.dataset.row;
+        r.classList.remove("dimmed", "focused");
+        if (type !== "all" && key !== type && key !== "summary") {
+          r.classList.add("dimmed");
+        } else if (type !== "all" && key === type) {
+          r.classList.add("focused");
+        }
+      });
+
+      const info = tableInsights[type];
+      document.getElementById("tableInsight").innerHTML = `
+        <div>${info.text}</div>
+        <span class="badge badge-emerald">${info.badge}</span>
+      `;
+    }
+
+    /* ===========================
+       SLIDE 6: SVG BAR CHART
+    =========================== */
+    function renderBarChart() {
+      const data = [
+        { m: "T1", work: 0, biz: 0.3, save: 0 },
+        { m: "T2", work: 0, biz: 0.3, save: 0 },
+        { m: "T3", work: 0, biz: 0.3, save: 0 },
+        { m: "T4", work: 0, biz: 0, save: 0 },
+        { m: "T5", work: 0, biz: 0, save: 0 },
+        { m: "T6", work: 0, biz: 0, save: 0 },
+        { m: "T7", work: 1.7, biz: 0, save: 0 },
+        { m: "T8", work: 2.0, biz: 0, save: 0 },
+        { m: "T9", work: 0, biz: 0, save: 0 },
+        { m: "T10", work: 0, biz: 0.3, save: 0 },
+        { m: "T11", work: 0, biz: 0, save: 0 },
+        { m: "T12", work: 0, biz: 0, save: 0.15 }
+      ];
+
+      const svg = document.getElementById("barChart");
+      const maxVal = 2.2;
+      const chartTop = 18;
+      const chartBottom = 202;
+      const chartHeight = chartBottom - chartTop;
+      const startX = 42;
+      const colW = 42;
+      const barW = 24;
+
+      let html = "";
+
+      // Horizontal grid lines
+      [0, 0.5, 1.0, 1.5, 2.0].forEach(v => {
+        const y = chartBottom - (v / maxVal) * chartHeight;
+        html += `<line x1="${startX - 6}" y1="${y}" x2="548" y2="${y}" stroke="#e2e8f0" stroke-dasharray="${v === 0 ? "0" : "4 4"}" />`;
+        html += `<text x="${startX - 12}" y="${y + 4}" text-anchor="end" font-size="11" fill="#64748b">${v.toFixed(1).replace(".", ",")}</text>`;
+      });
+
+      data.forEach((d, i) => {
+        const x = startX + i * colW + (colW - barW) / 2;
+        const total = d.work + d.biz + d.save;
+        let currentY = chartBottom;
+
+        const segments = [
+          { val: d.save, color: "#059669" },
+          { val: d.biz, color: "#ea580c" },
+          { val: d.work, color: "#4f46e5" }
+        ];
+
+        segments.forEach(seg => {
+          if (seg.val > 0) {
+            const h = Math.max((seg.val / maxVal) * chartHeight, 6);
+            currentY -= h;
+            html += `<rect class="bar-rect" x="${x}" y="${currentY}" width="${barW}" height="${h}" rx="5" fill="${seg.color}">
+              <title>${d.m}: ${seg.val.toString().replace(".", ",")} triệu đồng</title>
+            </rect>`;
+          }
+        });
+
+        if (total > 0) {
+          const label = (total === 0.15 ? "0,15" : total.toFixed(1).replace(".", ","));
+          html += `<text x="${x + barW / 2}" y="${currentY - 6}" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f172a">${label}</text>`;
+        } else {
+          html += `<rect x="${x}" y="${chartBottom - 3}" width="${barW}" height="3" rx="1.5" fill="#cbd5e1" />`;
+        }
+
+        html += `<text x="${x + barW / 2}" y="${chartBottom + 18}" text-anchor="middle" font-size="11.5" font-weight="600" fill="#475569">${d.m}</text>`;
+      });
+
+      svg.innerHTML = html;
+    }
+
+    /* ===========================
+       SLIDE 7: 5 STEPS INTERACTIVE
+    =========================== */
+    const planSteps = [
+      {
+        num: "1",
+        short: "Xác định mục tiêu",
+        brief: "Số tiền cụ thể cần gia tăng là bao nhiêu?",
+        detail: "Đặt mục tiêu tài chính rõ ràng, đo lường được và phù hợp với nhu cầu thực tế (mua tài liệu học tập, tiết kiệm học phí, quỹ dự phòng...).",
+        example: "<strong>Ví dụ (bạn Hồng):</strong> Đang có 5 triệu đồng → đặt mục tiêu tăng thêm đúng <strong>5 triệu đồng</strong> để đạt tổng tài sản 10 triệu đồng."
+      },
+      {
+        num: "2",
+        short: "Xác định thời hạn",
+        brief: "Hoàn thành mục tiêu trong bao lâu?",
+        detail: "Gắn mục tiêu với mốc thời gian cụ thể (theo tháng, học kì hoặc 1 năm) để dễ chia nhỏ tiến độ và tạo động lực thực hiện.",
+        example: "<strong>Ví dụ (bạn Hồng):</strong> Thời hạn hoàn thành là <strong>1 năm (12 tháng, năm 2023)</strong>, có mốc theo dõi từng tháng."
+      },
+      {
+        num: "3",
+        short: "Chọn biện pháp phù hợp",
+        brief: "Cách tạo thu nhập hợp với điều kiện bản thân.",
+        detail: "Lựa chọn biện pháp dựa trên năng lực, thời gian rảnh, vốn hiện có và đảm bảo an toàn, đúng quy định, không ảnh hưởng đến việc học.",
+        example: "<strong>Ví dụ (bạn Hồng):</strong> Làm thêm dịp nghỉ hè + bán hoa dịp lễ Tết + gửi tiết kiệm phần tiền nhàn rỗi."
+      },
+      {
+        num: "4",
+        short: "Tính toán & Cân đối",
+        brief: "Ước lượng dòng tiền từ từng biện pháp.",
+        detail: "Lập bảng dự kiến nguồn thu theo từng tháng, cộng tổng để kiểm tra xem các biện pháp đã đủ chạm hoặc vượt mục tiêu ban đầu hay chưa.",
+        example: "<strong>Ví dụ (bạn Hồng):</strong> 3,7 tr (làm thêm) + 1,2 tr (kinh doanh) + 0,15 tr (tiết kiệm) = <strong>5,05 triệu đ</strong> (vượt mục tiêu 5 tr)."
+      },
+      {
+        num: "5",
+        short: "Rà soát & Điều chỉnh",
+        brief: "Kiểm tra tiến độ và linh hoạt thay đổi.",
+        detail: "Định kì đối chiếu kết quả thực tế với kế hoạch. Nếu một nguồn thu giảm hoặc phát sinh chi phí bất ngờ, cần kịp thời bổ sung hoặc điều chỉnh biện pháp.",
+        example: "<strong>Ví dụ thực tế:</strong> Nếu dịp T3 mưa bão khiến bán hoa lãi ít hơn dự kiến, có thể tăng nhẹ giờ làm thêm tháng 7 hoặc tiết giảm chi tiêu cá nhân."
+      }
+    ];
+
+    function selectStep(idx) {
+      const row = document.getElementById("stepsRow");
+      row.innerHTML = planSteps.map((st, i) => `
+        <button class="step-node ${i === idx ? "active" : ""}" onclick="selectStep(${i})">
+          <div class="step-circle">${st.num}</div>
+          <h3>${st.short}</h3>
+          <p>${st.brief}</p>
+        </button>
+      `).join("");
+
+      const cur = planSteps[idx];
+      document.getElementById("stepDetail").innerHTML = `
+        <div>
+          <h4>Bước ${cur.num}: ${cur.short}</h4>
+          <p>${cur.detail}</p>
+        </div>
+        <div class="step-example-box">${cur.example}</div>
+      `;
+    }
+
+    /* ===========================
+       SLIDE 8: INTERACTIVE CALC
+    =========================== */
+    function fmt(n) {
+      return n.toFixed(2).replace(".", ",");
+    }
+
+    function updateCalc() {
+      const goal = parseFloat(document.getElementById("inGoal").value);
+      const work = parseFloat(document.getElementById("inWork").value);
+      const biz = parseFloat(document.getElementById("inBiz").value);
+      const savePrincipal = parseFloat(document.getElementById("inSave").value);
+      const saveInterest = savePrincipal * 0.075;
+
+      const total = work + biz + saveInterest;
+      const pct = goal > 0 ? Math.round((total / goal) * 100) : 0;
+      const diff = total - goal;
+
+      document.getElementById("outGoal").textContent = `${fmt(goal)} triệu đ`;
+      document.getElementById("outWork").textContent = `${fmt(work)} triệu đ`;
+      document.getElementById("outBiz").textContent = `${fmt(biz)} triệu đ`;
+      document.getElementById("outSave").textContent = `${fmt(savePrincipal)} triệu đ`;
+
+      document.getElementById("resTotal").textContent = `${fmt(total)} triệu đ`;
+      document.getElementById("resPct").textContent = `${pct}%`;
+      document.getElementById("resPct").style.color = pct >= 100 ? "#34d399" : "#fbbf24";
+      document.getElementById("resBar").style.width = `${Math.min(pct, 100)}%`;
+
+      document.getElementById("bdWork").textContent = `${fmt(work)} tr`;
+      document.getElementById("bdBiz").textContent = `${fmt(biz)} tr`;
+      document.getElementById("bdSave").textContent = `${fmt(saveInterest)} tr`;
+
+      const statusEl = document.getElementById("resStatus");
+      if (diff >= 0) {
+        statusEl.className = "calc-status ok";
+        statusEl.textContent = `Đạt mục tiêu! Kế hoạch dư +${fmt(diff)} triệu đ làm khoản dự phòng an toàn cho các biến động ngoài ý muốn.`;
+      } else {
+        statusEl.className = "calc-status warn";
+        statusEl.textContent = `Còn thiếu ${fmt(Math.abs(diff))} triệu đ so với mục tiêu. Hãy áp dụng Bước 5: rà soát, bổ sung nguồn thu hoặc điều chỉnh lại mục tiêu phù hợp hơn.`;
+      }
+    }
+
+    function resetCalcHong() {
+      document.getElementById("inGoal").value = 5;
+      document.getElementById("inWork").value = 3.7;
+      document.getElementById("inBiz").value = 1.2;
+      document.getElementById("inSave").value = 2;
+      updateCalc();
+    }
+
+    function presetStudent() {
+      document.getElementById("inGoal").value = 3;
+      document.getElementById("inWork").value = 2.2;
+      document.getElementById("inBiz").value = 0.8;
+      document.getElementById("inSave").value = 2;
+      updateCalc();
+    }
+
+    /* ===========================
+       INIT
+    =========================== */
+    selectScenario(0);
+    renderBarChart();
+    selectStep(0);
+    updateCalc();
+    updateDeck();
+  </script>
+</body>
+</html>
