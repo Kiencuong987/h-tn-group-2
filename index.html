@@ -86,7 +86,7 @@
     .slide {
       position: absolute;
       inset: 0;
-      padding: 34px 52px 70px;
+      padding: 36px 56px 72px;
       display: flex;
       flex-direction: column;
       opacity: 0;
@@ -126,7 +126,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
       flex-shrink: 0;
     }
 
@@ -163,19 +163,19 @@
     }
 
     h2 {
-      font-size: clamp(22px, 2.3vw, 31px);
+      font-size: clamp(22px, 2.4vw, 32px);
       font-weight: 800;
       line-height: 1.24;
       letter-spacing: -0.015em;
       color: var(--ink);
-      margin-bottom: 6px;
+      margin-bottom: 8px;
     }
 
     .subtitle {
-      font-size: 15px;
+      font-size: 15.5px;
       color: var(--ink-muted);
       line-height: 1.5;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
     }
 
     .slide-body {
@@ -294,13 +294,19 @@
       margin-right: 4px;
     }
 
-    /* Interactive Poll Component (Slides 2 & 5) */
+    /* Question Slides (Pure Question Focus) */
+    .slide-question {
+      background:
+        radial-gradient(circle at 90% 12%, rgba(79, 70, 229, 0.08) 0%, transparent 40%),
+        linear-gradient(180deg, #f8fafc 0%, #eef4fa 100%);
+    }
+
     .question-box {
       background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
       color: #ffffff;
       border-radius: var(--radius);
-      padding: 20px 26px;
-      margin-bottom: 16px;
+      padding: 24px 28px;
+      margin-bottom: 20px;
       box-shadow: var(--shadow-md);
       display: flex;
       align-items: center;
@@ -309,28 +315,29 @@
     }
 
     .question-box .q-text {
-      font-size: clamp(17px, 1.75vw, 21px);
+      font-size: clamp(18px, 1.9vw, 23px);
       font-weight: 700;
       line-height: 1.45;
     }
 
     .question-box .q-pill {
       flex-shrink: 0;
-      padding: 8px 14px;
-      border-radius: 12px;
+      padding: 10px 16px;
+      border-radius: 14px;
       background: rgba(56, 189, 248, 0.16);
       border: 1px solid rgba(56, 189, 248, 0.4);
       color: #7dd3fc;
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 700;
       text-align: center;
+      line-height: 1.45;
     }
 
     .poll-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
-      margin-bottom: 14px;
+      gap: 16px;
+      margin-bottom: 18px;
     }
 
     .poll-option {
@@ -338,7 +345,7 @@
       background: var(--surface);
       border: 2px solid var(--border);
       border-radius: 16px;
-      padding: 15px 18px;
+      padding: 18px 20px;
       text-align: left;
       cursor: pointer;
       overflow: hidden;
@@ -352,24 +359,15 @@
       transform: translateY(-2px);
     }
 
-    .poll-option.best.revealed {
-      border-color: var(--emerald);
-      background: #f0fdf4;
-    }
-
     .poll-bar {
       position: absolute;
       left: 0;
       top: 0;
       bottom: 0;
       width: 0%;
-      background: rgba(6, 182, 212, 0.12);
+      background: rgba(6, 182, 212, 0.13);
       transition: width 0.35s ease;
       pointer-events: none;
-    }
-
-    .poll-option.best.revealed .poll-bar {
-      background: rgba(16, 185, 129, 0.16);
     }
 
     .poll-content {
@@ -388,44 +386,39 @@
     }
 
     .opt-letter {
-      width: 30px;
-      height: 30px;
+      width: 32px;
+      height: 32px;
       border-radius: 10px;
       background: var(--surface-soft);
       color: var(--ink);
       font-weight: 800;
-      font-size: 14px;
+      font-size: 14.5px;
       display: grid;
       place-items: center;
       flex-shrink: 0;
     }
 
-    .poll-option.best.revealed .opt-letter {
-      background: var(--emerald);
-      color: #ffffff;
-    }
-
     .opt-label {
-      font-size: 14.5px;
+      font-size: 15px;
       font-weight: 600;
-      line-height: 1.45;
+      line-height: 1.48;
       color: var(--ink);
     }
 
     .poll-stat {
       flex-shrink: 0;
       text-align: right;
-      min-width: 58px;
+      min-width: 60px;
     }
 
     .poll-stat strong {
       display: block;
-      font-size: 15px;
+      font-size: 16px;
       color: var(--teal);
     }
 
     .poll-stat small {
-      font-size: 11.5px;
+      font-size: 12px;
       color: var(--ink-light);
     }
 
@@ -441,7 +434,7 @@
       border: none;
       background: linear-gradient(135deg, var(--teal) 0%, var(--indigo) 100%);
       color: #ffffff;
-      padding: 10px 20px;
+      padding: 11px 22px;
       border-radius: 12px;
       font-family: var(--font);
       font-size: 14px;
@@ -460,7 +453,7 @@
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--ink-muted);
-      padding: 9px 16px;
+      padding: 10px 16px;
       border-radius: 12px;
       font-family: var(--font);
       font-size: 13.5px;
@@ -474,29 +467,7 @@
       color: var(--ink);
     }
 
-    .insight-reveal {
-      margin-top: 12px;
-      padding: 14px 20px;
-      border-radius: 14px;
-      background: linear-gradient(90deg, #ecfdf5, #ecfeff);
-      border-left: 5px solid var(--emerald);
-      font-size: 14.5px;
-      line-height: 1.55;
-      color: var(--ink);
-      display: none;
-      animation: fadeUp 0.28s ease;
-    }
-
-    .insight-reveal.show {
-      display: block;
-    }
-
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* Theory Layouts (Slides 3 & 6) */
+    /* Insight / Analysis Dedicated Slides (Slides 3, 6, 8) */
     .grid-2 {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -506,14 +477,80 @@
     .grid-3 {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
+      gap: 18px;
     }
 
+    .verdict-hero {
+      background: linear-gradient(135deg, #ecfdf5 0%, #ecfeff 100%);
+      border: 1px solid #a7f3d0;
+      border-left: 6px solid var(--emerald);
+      border-radius: var(--radius);
+      padding: 22px 26px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .verdict-hero h3 {
+      font-size: 19px;
+      font-weight: 800;
+      color: #065f46;
+      margin-bottom: 8px;
+    }
+
+    .verdict-hero p {
+      font-size: 15.5px;
+      line-height: 1.6;
+      color: var(--ink);
+    }
+
+    .poll-sync-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--indigo-soft);
+      color: var(--indigo);
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 14px;
+      width: fit-content;
+    }
+
+    .analysis-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .analysis-card.highlight-best {
+      border: 2px solid var(--emerald);
+      background: #f0fdf4;
+    }
+
+    .analysis-card h4 {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .analysis-card p {
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--ink-muted);
+    }
+
+    /* Theory Layouts (Slides 4 & 9) */
     .theory-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 20px 22px;
+      padding: 22px 24px;
       box-shadow: var(--shadow-sm);
       display: flex;
       flex-direction: column;
@@ -563,7 +600,7 @@
       border-radius: 12px;
       background: var(--surface-soft);
       border: 1px solid transparent;
-      font-size: 14px;
+      font-size: 14.2px;
       line-height: 1.5;
       cursor: pointer;
       transition: all 0.2s ease;
@@ -595,8 +632,8 @@
     }
 
     .formula-strip {
-      margin-top: 14px;
-      padding: 13px 20px;
+      margin-top: 16px;
+      padding: 14px 22px;
       border-radius: 14px;
       background: #0f172a;
       color: #f8fafc;
@@ -607,25 +644,26 @@
       font-size: 14.5px;
     }
 
-    /* Slide 4: Communication Choice Challenge */
+    /* Slide 5: Choice Cards (Pure Question) */
     .choice-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
-      margin-bottom: 14px;
+      gap: 18px;
+      margin-bottom: 18px;
     }
 
     .choice-card {
       background: var(--surface);
       border: 2px solid var(--border);
       border-radius: var(--radius);
-      padding: 20px;
+      padding: 24px 22px;
       box-shadow: var(--shadow-sm);
       cursor: pointer;
       transition: all 0.22s ease;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
+      min-height: 185px;
     }
 
     .choice-card:hover {
@@ -636,47 +674,23 @@
     .choice-card.selected {
       border-color: var(--indigo);
       background: var(--indigo-soft);
-    }
-
-    .choice-card.good.checked {
-      border-color: var(--emerald);
-      background: var(--emerald-soft);
-    }
-
-    .choice-card.weak.checked {
-      border-color: #f59e0b;
-      background: #fffbeb;
+      box-shadow: 0 10px 24px rgba(79, 70, 229, 0.16);
     }
 
     .choice-quote {
-      font-size: 15px;
+      font-size: 16px;
       font-weight: 600;
-      line-height: 1.5;
+      line-height: 1.55;
       color: var(--ink);
       font-style: italic;
     }
 
-    .choice-tag {
-      margin-top: auto;
-      font-size: 12.5px;
-      font-weight: 700;
-      padding: 6px 10px;
-      border-radius: 8px;
-      background: var(--surface-soft);
-      color: var(--ink-muted);
-      display: none;
-    }
-
-    .choice-card.checked .choice-tag {
-      display: block;
-    }
-
-    /* Slide 6: 5 Steps Finance Theory */
+    /* Slide 9: 5 Steps Finance Theory */
     .steps-row {
       display: grid;
       grid-template-columns: repeat(5, minmax(0, 1fr));
       gap: 12px;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
     }
 
     .step-node {
@@ -717,9 +731,7 @@
       place-items: center;
     }
 
-    .step-node.active .step-circle {
-      background: var(--teal);
-    }
+    .step-node.active .step-circle { background: var(--teal); }
 
     .step-node h3 {
       font-size: 14.5px;
@@ -738,7 +750,7 @@
       border: 1px solid var(--border);
       border-left: 5px solid var(--teal);
       border-radius: var(--radius);
-      padding: 18px 22px;
+      padding: 20px 24px;
       box-shadow: var(--shadow-sm);
       display: grid;
       grid-template-columns: 1.25fr 1fr;
@@ -747,39 +759,40 @@
     }
 
     .step-detail h4 {
-      font-size: 17.5px;
+      font-size: 18px;
       font-weight: 800;
       color: var(--teal);
       margin-bottom: 6px;
     }
 
     .step-detail p {
-      font-size: 14.5px;
-      line-height: 1.55;
+      font-size: 14.8px;
+      line-height: 1.58;
       color: var(--ink-muted);
     }
 
     .step-tip {
       background: var(--surface-soft);
       border-radius: 12px;
-      padding: 14px 16px;
-      font-size: 13.5px;
+      padding: 15px 18px;
+      font-size: 14px;
       line-height: 1.55;
       color: var(--ink);
     }
 
-    /* Slide 7: Insights + Open Discussion */
+    /* Slide 10: 3 Core Insights Only */
     .insight-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 18px 20px;
+      padding: 24px 22px;
       box-shadow: var(--shadow-sm);
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 12px;
       position: relative;
       overflow: hidden;
+      min-height: 250px;
     }
 
     .insight-card::before {
@@ -788,7 +801,7 @@
       top: 0;
       left: 0;
       right: 0;
-      height: 4px;
+      height: 5px;
     }
 
     .insight-card.c1::before { background: var(--amber); }
@@ -796,45 +809,77 @@
     .insight-card.c3::before { background: var(--indigo); }
 
     .insight-card h3 {
-      font-size: 16px;
+      font-size: 18px;
       font-weight: 800;
+      line-height: 1.35;
     }
 
     .insight-card p {
-      font-size: 13.8px;
-      line-height: 1.55;
+      font-size: 14.8px;
+      line-height: 1.62;
       color: var(--ink-muted);
     }
 
-    .open-q-box {
-      margin-top: 18px;
+    /* Slide 11: Dedicated Open Audience Question Slide */
+    .open-q-stage {
       background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
       color: #ffffff;
-      border-radius: var(--radius);
-      padding: 20px 26px;
-      box-shadow: var(--shadow-md);
+      border-radius: 26px;
+      padding: 44px 48px;
+      box-shadow: var(--shadow-lg);
+      text-align: center;
       display: flex;
+      flex-direction: column;
       align-items: center;
-      justify-content: space-between;
       gap: 20px;
     }
 
     .open-q-label {
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.08em;
       color: #38bdf8;
-      margin-bottom: 6px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
     }
 
-    .open-q-text {
-      font-size: 18px;
+    .open-q-big {
+      font-size: clamp(22px, 2.7vw, 34px);
+      font-weight: 800;
+      line-height: 1.4;
+      max-width: 820px;
+    }
+
+    .open-q-controls {
+      display: flex;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .q-dot-btn {
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.08);
+      color: #e2e8f0;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-family: var(--font);
+      font-size: 14px;
       font-weight: 700;
-      line-height: 1.45;
+      cursor: pointer;
+      transition: all 0.2s ease;
     }
 
-    /* Slide 8: Closing */
+    .q-dot-btn.active,
+    .q-dot-btn:hover {
+      background: #06b6d4;
+      border-color: #06b6d4;
+      color: #0f172a;
+    }
+
+    /* Slide 12: Closing */
     .slide-closing {
       background:
         radial-gradient(circle at 18% 20%, rgba(6, 182, 212, 0.22) 0%, transparent 45%),
@@ -967,7 +1012,7 @@
       font-size: 13px;
       font-weight: 700;
       color: var(--ink-muted);
-      min-width: 52px;
+      min-width: 56px;
       text-align: right;
     }
 
@@ -1035,7 +1080,7 @@
       background: rgba(15, 23, 42, 0.92);
       backdrop-filter: blur(8px);
       z-index: 40;
-      padding: 32px 44px;
+      padding: 28px 40px;
       display: none;
       flex-direction: column;
     }
@@ -1047,13 +1092,13 @@
       justify-content: space-between;
       align-items: center;
       color: #ffffff;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     .overview-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
+      gap: 14px;
       overflow-y: auto;
     }
 
@@ -1061,7 +1106,7 @@
       background: rgba(255, 255, 255, 0.08);
       border: 1px solid rgba(255, 255, 255, 0.16);
       border-radius: 14px;
-      padding: 16px 18px;
+      padding: 14px 16px;
       color: #f8fafc;
       cursor: pointer;
       transition: all 0.2s ease;
@@ -1085,8 +1130,8 @@
     }
 
     .overview-item strong {
-      font-size: 15px;
-      line-height: 1.4;
+      font-size: 14px;
+      line-height: 1.38;
       display: block;
     }
 
@@ -1099,11 +1144,12 @@
         border-radius: 0;
       }
       .slide { padding: 24px 20px 72px; }
-      .grid-2, .grid-3, .poll-grid, .choice-grid, .steps-row, .step-detail, .cover-cards, .closing-grid, .question-box, .open-q-box {
+      .grid-2, .grid-3, .poll-grid, .choice-grid, .steps-row, .step-detail, .cover-cards, .closing-grid, .question-box {
         grid-template-columns: 1fr;
         flex-direction: column;
         align-items: flex-start;
       }
+      .overview-grid { grid-template-columns: 1fr 1fr; }
     }
   </style>
 </head>
@@ -1112,7 +1158,7 @@
     <div class="deck" id="deck">
 
       <!-- SLIDE 1: COVER -->
-      <section class="slide slide-cover active" data-title="Trang bìa: Làm chủ cảm xúc & Tài chính cá nhân" data-notes="Chào thầy/cô và các bạn! Thay vì đọc lại lí thuyết khô khan, bài thuyết trình hôm nay của nhóm mình sẽ đi theo mạch: đặt câu hỏi tương tác trực tiếp với cả lớp, từ đó rút ra nhận định thực tế và chốt lại những lí thuyết trọng tâm nhất về 2 chủ đề: Làm chủ cảm xúc trong giao tiếp và Lập kế hoạch tài chính cá nhân.">
+      <section class="slide slide-cover active" data-title="Trang bìa: Làm chủ cảm xúc & Tài chính cá nhân" data-notes="Chào thầy/cô và các bạn! Bài thuyết trình của nhóm 2 hôm nay được chia tách mạch lạc: hỏi tương tác trực tiếp với cả lớp trước, rồi mới sang slide nhận định và chốt lí thuyết, giúp mọi người thoải mái bày tỏ quan điểm mà không bị lộ đáp án.">
         <div class="cover-kicker">
           <span class="dot"></span>
           Bài thuyết trình tương tác · Nhóm 2
@@ -1122,19 +1168,19 @@
           <span style="color: var(--teal);">Làm chủ tài chính</span>
         </h1>
         <p class="cover-desc">
-          Cùng trao đổi trực tiếp qua các tình huống thực tế, bình chọn quan điểm và đúc kết hệ thống lí thuyết ngắn gọn, dễ áp dụng ngay trong đời sống học sinh.
+          Mỗi chủ đề đi theo 3 chặng tách biệt: <strong>Đặt câu hỏi cho lớp</strong> → <strong>Đưa ra nhận định</strong> → <strong>Hệ thống lí thuyết trọng tâm</strong>.
         </p>
 
         <div class="cover-cards">
           <div class="cover-card" onclick="goToSlide(1)">
             <small style="color: var(--amber);">Phần 1 · Giao tiếp &amp; EQ</small>
             <h3>Điều chỉnh cảm xúc &amp; Ứng xử hợp lí</h3>
-            <p>Khởi động bằng bình chọn phản xạ cảm xúc, thử thách xử lí xung đột nhóm và khung lí thuyết 2 trụ cột.</p>
+            <p>Khảo sát phản xạ cảm xúc, lí thuyết 2 trụ cột và thử thách chọn lời nói khi làm việc nhóm.</p>
           </div>
-          <div class="cover-card" onclick="goToSlide(4)">
+          <div class="cover-card" onclick="goToSlide(6)">
             <small style="color: var(--teal);">Phần 2 · Tư duy tài chính</small>
-            <h3>Lập kế hoạch phát triển tài chính cá nhân</h3>
-            <p>Khảo sát tư duy dùng tiền nhàn rỗi, quy trình 5 bước lập kế hoạch chuẩn và các nhận định cốt lõi.</p>
+            <h3>Kế hoạch phát triển tài chính cá nhân</h3>
+            <p>Khảo sát cách dùng tiền nhàn rỗi, quy trình 5 bước lập kế hoạch và các nhận định cốt lõi.</p>
           </div>
         </div>
 
@@ -1146,24 +1192,24 @@
         </div>
       </section>
 
-      <!-- SLIDE 2: PHẦN 1 - TƯƠNG TÁC #1 (POLL CẢM XÚC) -->
-      <section class="slide" data-title="Phần 1 · Tương tác #1: Phản xạ cảm xúc đầu tiên" data-notes="Mời cả lớp giơ tay bình chọn nhanh! Bạn đọc từng đáp án A, B, C, D và bấm trực tiếp vào ô tương ứng để tăng số phiếu (mỗi cú click +1 phiếu, biểu đồ % tự chạy). Sau khi lớp chọn xong, bấm nút 'Mở nhận định' để chốt ý trước khi qua phần lí thuyết.">
+      <!-- SLIDE 2: CÂU HỎI #1 (CHỈ CÂU HỎI, KHÔNG LÍ THUYẾT) -->
+      <section class="slide slide-question" data-title="Câu hỏi #1: Phản xạ cảm xúc đầu tiên" data-notes="Slide này chỉ có câu hỏi để tương tác với lớp. Bạn đọc 4 phương án A, B, C, D rồi mời lớp giơ tay và bấm cộng phiếu trực tiếp. Sau khi hỏi 1–2 bạn lí do chọn, bấm sang slide tiếp theo để xem nhận định.">
         <div class="slide-top">
-          <span class="badge badge-amber">Phần 1 · Tương tác khán giả #1</span>
-          <span class="slide-meta">Bấm vào từng phương án để ghi nhận phiếu bình chọn của lớp</span>
+          <span class="badge badge-amber">Phần 1 · Câu hỏi tương tác #1</span>
+          <span class="slide-meta">Bấm vào từng ô để ghi nhận phiếu giơ tay của lớp</span>
         </div>
-        <h2>Khảo sát nhanh: Phản xạ cảm xúc của bạn?</h2>
+        <h2>Phản xạ cảm xúc đầu tiên của bạn là gì?</h2>
 
         <div class="slide-body">
           <div class="question-box">
             <div class="q-text">
               “Khi bị một người bạn thân hiểu lầm và nói nặng lời trước mặt nhiều người, phản ứng ĐẦU TIÊN của bạn thường là gì?”
             </div>
-            <div class="q-pill">Giơ tay bình chọn<br />Tổng: <span id="poll1Total">0</span> phiếu</div>
+            <div class="q-pill">Bình chọn trực tiếp<br />Tổng: <span id="poll1Total">0</span> phiếu</div>
           </div>
 
-          <div class="poll-grid" id="poll1Grid">
-            <button class="poll-option" data-poll="1" data-idx="0" onclick="votePoll(1, 0)">
+          <div class="poll-grid">
+            <button class="poll-option" onclick="votePoll(1, 0)">
               <div class="poll-bar" id="p1-bar-0"></div>
               <div class="poll-content">
                 <div class="poll-left">
@@ -1174,7 +1220,7 @@
               </div>
             </button>
 
-            <button class="poll-option" data-poll="1" data-idx="1" onclick="votePoll(1, 1)">
+            <button class="poll-option" onclick="votePoll(1, 1)">
               <div class="poll-bar" id="p1-bar-1"></div>
               <div class="poll-content">
                 <div class="poll-left">
@@ -1185,7 +1231,7 @@
               </div>
             </button>
 
-            <button class="poll-option best" data-poll="1" data-idx="2" onclick="votePoll(1, 2)">
+            <button class="poll-option" onclick="votePoll(1, 2)">
               <div class="poll-bar" id="p1-bar-2"></div>
               <div class="poll-content">
                 <div class="poll-left">
@@ -1196,7 +1242,7 @@
               </div>
             </button>
 
-            <button class="poll-option" data-poll="1" data-idx="3" onclick="votePoll(1, 3)">
+            <button class="poll-option" onclick="votePoll(1, 3)">
               <div class="poll-bar" id="p1-bar-3"></div>
               <div class="poll-content">
                 <div class="poll-left">
@@ -1209,24 +1255,57 @@
           </div>
 
           <div class="action-row">
-            <div style="display: flex; gap: 10px;">
-              <button class="btn-primary" onclick="toggleReveal('insight1', 'poll1Grid')">Mở / Ẩn nhận định</button>
-              <button class="btn-ghost" onclick="resetPoll(1)">Đặt lại phiếu</button>
-            </div>
-            <span style="font-size: 13px; color: var(--ink-light);">Gợi ý: Mời 1–2 bạn chia sẻ lí do chọn đáp án trước khi mở nhận định</span>
-          </div>
-
-          <div class="insight-reveal" id="insight1">
-            <strong>Nhận định:</strong> Phản xạ tức thời (A) dễ đẩy xung đột lên cao, còn kìm nén kéo dài (B, D) tạo ra sự xa cách ngầm. Phương án <strong>(C)</strong> là biểu hiện của trí tuệ cảm xúc: <em>không phủ nhận cơn giận, nhưng chủ động “tạm dừng một nhịp” để lí trí lên tiếng trước lời nói</em>.
+            <button class="btn-ghost" onclick="resetPoll(1)">Đặt lại phiếu</button>
+            <button class="btn-primary" onclick="nextSlide()">Xem nhận định →</button>
           </div>
         </div>
       </section>
 
-      <!-- SLIDE 3: PHẦN 1 - LÍ THUYẾT TRỌNG TÂM -->
-      <section class="slide" data-title="Phần 1 · Lí thuyết: Điều chỉnh cảm xúc & Ứng xử hợp lí" data-notes="Từ kết quả bình chọn vừa rồi, chúng ta hệ thống lại phần lí thuyết cốt lõi thành 2 trụ cột rất dễ nhớ: Quản trị cảm xúc bên trong bản thân và Ứng xử tinh tế với người đối diện. Bạn có thể bấm từng thẻ khi giảng để nhấn mạnh.">
+      <!-- SLIDE 3: NHẬN ĐỊNH #1 (TÁCH RIÊNG) -->
+      <section class="slide" data-title="Nhận định #1: Tạm dừng một nhịp trước khi phản ứng" data-notes="Bây giờ mới đưa ra nhận định từ kết quả khảo sát vừa rồi. Chú ý thanh tóm tắt phía trên tự động hiển thị lựa chọn mà lớp vừa bình chọn nhiều nhất ở Slide 2.">
         <div class="slide-top">
-          <span class="badge badge-amber">Phần 1 · Lí thuyết cốt lõi</span>
-          <span class="slide-meta">Bấm vào từng ý để nhấn mạnh lúc trình bày</span>
+          <span class="badge badge-emerald">Phần 1 · Nhận định</span>
+          <span class="slide-meta">Phân tích các phản ứng cảm xúc</span>
+        </div>
+        <h2>Vì sao cần “tạm dừng một nhịp” khi cảm xúc dâng cao?</h2>
+
+        <div class="slide-body">
+          <div class="poll-sync-chip" id="poll1Sync">Kết quả lớp vừa chọn: Chưa ghi nhận phiếu bình chọn</div>
+
+          <div class="verdict-hero">
+            <h3>Nhận định cốt lõi</h3>
+            <p>
+              Cảm xúc tiêu cực là phản ứng tự nhiên — <strong>không sai khi cảm thấy giận hay buồn</strong>. Điều quyết định chất lượng mối quan hệ không phải là bạn có giận hay không, mà là <strong>khoảng dừng giữa cảm xúc và cách bạn phản hồi</strong>.
+            </p>
+          </div>
+
+          <div class="grid-3">
+            <div class="analysis-card">
+              <span class="badge badge-rose" style="width: fit-content;">Phương án A · Bộc phát</span>
+              <h4>Phản ứng ngay lập tức</h4>
+              <p>Lời nói lúc nóng giận thường mang tính công kích, dễ biến hiểu lầm nhỏ thành rạn nứt khó hàn gắn.</p>
+            </div>
+
+            <div class="analysis-card">
+              <span class="badge badge-amber" style="width: fit-content;">Phương án B &amp; D · Dồn nén</span>
+              <h4>Im lặng hoặc gượng cười</h4>
+              <p>Tránh được cãi vã trước mắt nhưng cảm xúc tiêu cực bị giữ lại bên trong, tạo khoảng cách ngầm kéo dài.</p>
+            </div>
+
+            <div class="analysis-card highlight-best">
+              <span class="badge badge-emerald" style="width: fit-content;">Phương án C · Điều chỉnh chủ động</span>
+              <h4>Hạ nhiệt rồi đối thoại riêng</h4>
+              <p>Giữ thể diện cho cả hai trước đám đông, tạo không gian an toàn để lắng nghe và tháo gỡ đúng nguyên nhân.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: LÍ THUYẾT PHẦN 1 (CHỈ LÍ THUYẾT) -->
+      <section class="slide" data-title="Lí thuyết Phần 1: Điều chỉnh cảm xúc & Ứng xử hợp lí" data-notes="Từ nhận định vừa rồi, đây là hệ thống lí thuyết cốt lõi của Phần 1 gồm 2 trụ cột: Làm chủ cảm xúc bên trong và Ứng xử hợp lí với đối phương. Bạn có thể bấm từng thẻ khi giảng để làm nổi bật.">
+        <div class="slide-top">
+          <span class="badge badge-amber">Phần 1 · Lí thuyết trọng tâm</span>
+          <span class="slide-meta">Bấm vào từng nguyên tắc để nhấn mạnh</span>
         </div>
         <h2>Nguyên tắc điều chỉnh cảm xúc &amp; ứng xử trong giao tiếp</h2>
 
@@ -1288,67 +1367,104 @@
         </div>
       </section>
 
-      <!-- SLIDE 4: PHẦN 1 - TƯƠNG TÁC #2 (TÌNH HUỐNG ỨNG XỬ) -->
-      <section class="slide" data-title="Phần 1 · Tương tác #2: Thử thách chọn lời nói" data-notes="Trước khi chuyển sang phần Tài chính, ta thử áp dụng ngay lí thuyết vừa học qua một tình huống rất quen thuộc khi làm việc nhóm. Hãy hỏi khán giả sẽ chọn cách nói 1, 2 hay 3, rồi bấm 'Phân tích nhận định' để đối chiếu.">
+      <!-- SLIDE 5: CÂU HỎI #2 (CHỈ CÂU HỎI TÌNH HUỐNG) -->
+      <section class="slide slide-question" data-title="Câu hỏi #2: Thử thách chọn lời nói" data-notes="Bây giờ áp dụng nhanh bằng một thử thách tình huống. Slide này chỉ chiếu tình huống và 3 cách nhắn tin để lớp tự chọn, hoàn toàn không lộ đáp án. Bấm chọn phương án lớp đồng tình nhất rồi sang Slide 6 để phân tích.">
         <div class="slide-top">
-          <span class="badge badge-amber">Phần 1 · Tương tác khán giả #2</span>
-          <span class="slide-meta">Vận dụng lí thuyết vào tình huống thực tế</span>
+          <span class="badge badge-amber">Phần 1 · Câu hỏi tương tác #2</span>
+          <span class="slide-meta">Mời khán giả chọn phương án phù hợp nhất</span>
         </div>
         <h2>Thử thách ứng xử: Bạn sẽ chọn câu nói nào?</h2>
 
         <div class="slide-body">
-          <div class="question-box" style="margin-bottom: 14px;">
+          <div class="question-box">
             <div class="q-text">
-              Tình huống: Một thành viên trong nhóm liên tục trễ hẹn nộp bài, khiến cả nhóm có nguy cơ bị trừ điểm vào ngày mai. Bạn sẽ nhắn gì?
+              Một thành viên trong nhóm liên tục trễ hẹn nộp phần bài, khiến cả nhóm có nguy cơ bị trừ điểm vào ngày mai. Bạn sẽ nhắn tin thế nào?
             </div>
-            <div class="q-pill">Hỏi ý kiến lớp<br />Chọn 1 trong 3</div>
+            <div class="q-pill">Chọn 1 trong 3<br />cách nhắn tin</div>
           </div>
 
           <div class="choice-grid" id="choiceGrid">
-            <div class="choice-card weak" onclick="selectChoice(this)">
-              <span class="badge badge-rose" style="width: fit-content;">Cách nói 1</span>
+            <div class="choice-card" onclick="selectChoice(1, this)">
+              <span class="badge badge-indigo" style="width: fit-content;">Cách nói 1</span>
               <p class="choice-quote">“Cậu làm việc vô trách nhiệm quá, lần nào cũng bắt cả nhóm phải chờ là sao?”</p>
-              <div class="choice-tag">⚠ Công kích cá nhân — dễ khiến đối phương phòng thủ, cãi vã, không giải quyết được bài nộp.</div>
             </div>
 
-            <div class="choice-card weak" onclick="selectChoice(this)">
-              <span class="badge badge-amber" style="width: fit-content;">Cách nói 2</span>
+            <div class="choice-card" onclick="selectChoice(2, this)">
+              <span class="badge badge-indigo" style="width: fit-content;">Cách nói 2</span>
               <p class="choice-quote">“Thôi không sao đâu, để mình làm hết luôn cho nhanh, cậu khỏi cần làm nữa.”</p>
-              <div class="choice-tag">⚠ Né tránh xung đột — tự ôm việc gây ức chế ngầm và tạo thói quen ỷ lại cho lần sau.</div>
             </div>
 
-            <div class="choice-card good" onclick="selectChoice(this)">
-              <span class="badge badge-emerald" style="width: fit-content;">Cách nói 3</span>
+            <div class="choice-card" onclick="selectChoice(3, this)">
+              <span class="badge badge-indigo" style="width: fit-content;">Cách nói 3</span>
               <p class="choice-quote">“Ngày mai là hạn nộp nên nhóm đang khá lo. Cậu đang vướng ở phần nào để tụi mình hỗ trợ kịp tối nay?”</p>
-              <div class="choice-tag">✓ Tối ưu — nêu rõ thực tế, giữ thái độ tôn trọng và tập trung trực tiếp vào giải pháp.</div>
             </div>
           </div>
 
           <div class="action-row">
-            <button class="btn-primary" onclick="checkChoices()">Phân tích nhận định cả 3 cách</button>
-            <span style="font-size: 13.5px; color: var(--ink-muted);"><strong>Thông điệp chốt Phần 1:</strong> Cứng rắn với vấn đề, nhưng mềm mỏng và tôn trọng với con người.</span>
+            <span style="font-size: 13.5px; color: var(--ink-light);">Bấm vào thẻ để đánh dấu lựa chọn của lớp, sau đó chuyển sang slide nhận định</span>
+            <button class="btn-primary" onclick="nextSlide()">Xem phân tích nhận định →</button>
           </div>
         </div>
       </section>
 
-      <!-- SLIDE 5: PHẦN 2 - TƯƠNG TÁC #3 (POLL TÀI CHÍNH) -->
-      <section class="slide" data-title="Phần 2 · Tương tác #3: Tư duy sử dụng tiền nhàn rỗi" data-notes="Chuyển sang Phần 2 về Kế hoạch phát triển tài chính cá nhân. Tiếp tục tương tác với khán giả bằng câu hỏi giả định 5 triệu đồng. Bấm vào các phương án để cập nhật phiếu giơ tay của lớp, sau đó bấm 'Mở nhận định' để dẫn sang phần lí thuyết lập kế hoạch.">
+      <!-- SLIDE 6: NHẬN ĐỊNH #2 (TÁCH RIÊNG) -->
+      <section class="slide" data-title="Nhận định #2: Cứng rắn với vấn đề, mềm mỏng với con người" data-notes="Đây là phân tích riêng cho 3 cách nhắn tin ở Slide 5. Qua đó chốt lại một thông điệp rất dễ nhớ cho toàn bộ Phần 1: Cứng rắn với vấn đề, mềm mỏng với con người.">
         <div class="slide-top">
-          <span class="badge badge-teal">Phần 2 · Tương tác khán giả #3</span>
-          <span class="slide-meta">Bấm vào từng phương án để cộng phiếu bình chọn của lớp</span>
+          <span class="badge badge-emerald">Phần 1 · Nhận định tình huống</span>
+          <span class="slide-meta">Đánh giá hiệu quả giao tiếp của từng cách nói</span>
         </div>
-        <h2>Khởi động tư duy tài chính cá nhân</h2>
+        <h2>Phân tích 3 cách ứng xử trong làm việc nhóm</h2>
+
+        <div class="slide-body">
+          <div class="poll-sync-chip" id="choiceSync">Lựa chọn đánh dấu từ Slide trước: Chưa chọn</div>
+
+          <div class="grid-3" style="margin-bottom: 18px;">
+            <div class="analysis-card">
+              <span class="badge badge-rose" style="width: fit-content;">Cách nói 1 · Công kích</span>
+              <h4>Đổ lỗi trực diện</h4>
+              <p>Gán nhãn “vô trách nhiệm” khiến đối phương lập tức phòng thủ hoặc cãi lại — vấn đề bài nộp vẫn không được giải quyết.</p>
+            </div>
+
+            <div class="analysis-card">
+              <span class="badge badge-amber" style="width: fit-content;">Cách nói 2 · Né tránh</span>
+              <h4>Ôm việc thay người khác</h4>
+              <p>Tưởng là dĩ hoà vi quý nhưng thực chất tích tụ bức xúc cho bản thân và vô tình duy trì thói quen ỷ lại trong nhóm.</p>
+            </div>
+
+            <div class="analysis-card highlight-best">
+              <span class="badge badge-emerald" style="width: fit-content;">Cách nói 3 · Giao tiếp xây dựng</span>
+              <h4>Nêu thực tế + Đề xuất giải pháp</h4>
+              <p>Bày tỏ rõ áp lực thời hạn nhưng giữ thái độ tôn trọng, mở đường cho đối phương chia sẻ khó khăn và cùng hoàn thành mục tiêu chung.</p>
+            </div>
+          </div>
+
+          <div class="verdict-hero" style="margin-bottom: 0;">
+            <h3>Thông điệp chốt Phần 1</h3>
+            <p>
+              <strong>“Cứng rắn với vấn đề, mềm mỏng với con người.”</strong> Giao tiếp hiệu quả không nhằm giành phần thắng trong tranh cãi, mà để giữ mối quan hệ tốt và đi tới giải pháp chung.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 7: CÂU HỎI #3 (CHỈ CÂU HỎI TÀI CHÍNH) -->
+      <section class="slide slide-question" data-title="Câu hỏi #3: Tư duy sử dụng tiền nhàn rỗi" data-notes="Chuyển sang Phần 2 về Tài chính cá nhân. Tiếp tục đặt câu hỏi tương tác trước: nếu có 5 triệu đồng tiền nhàn rỗi, các bạn sẽ làm gì? Ghi nhận phiếu giơ tay của lớp rồi mới sang Slide 8 xem nhận định.">
+        <div class="slide-top">
+          <span class="badge badge-teal">Phần 2 · Câu hỏi tương tác #3</span>
+          <span class="slide-meta">Bấm vào từng ô để ghi nhận phiếu giơ tay của lớp</span>
+        </div>
+        <h2>Nếu có 5 triệu đồng nhàn rỗi, bạn sẽ làm gì?</h2>
 
         <div class="slide-body">
           <div class="question-box">
             <div class="q-text">
-              “Giả sử hiện tại bạn có 5 triệu đồng tiền nhàn rỗi và muốn tài sản tăng lên sau 1 năm, bạn sẽ làm gì với số tiền này?”
+              “Giả sử hôm nay bạn có 5 triệu đồng tiền nhàn rỗi và muốn tài sản tăng lên sau 1 năm, bạn sẽ chọn phương án nào?”
             </div>
-            <div class="q-pill">Giơ tay bình chọn<br />Tổng: <span id="poll2Total">0</span> phiếu</div>
+            <div class="q-pill">Bình chọn trực tiếp<br />Tổng: <span id="poll2Total">0</span> phiếu</div>
           </div>
 
-          <div class="poll-grid" id="poll2Grid">
-            <button class="poll-option" data-poll="2" data-idx="0" onclick="votePoll(2, 0)">
+          <div class="poll-grid">
+            <button class="poll-option" onclick="votePoll(2, 0)">
               <div class="poll-bar" id="p2-bar-0"></div>
               <div class="poll-content">
                 <div class="poll-left">
@@ -1359,7 +1475,7 @@
               </div>
             </button>
 
-            <button class="poll-option" data-poll="2" data-idx="1" onclick="votePoll(2, 1)">
+            <button class="poll-option" onclick="votePoll(2, 1)">
               <div class="poll-bar" id="p2-bar-1"></div>
               <div class="poll-content">
                 <div class="poll-left">
@@ -1370,7 +1486,7 @@
               </div>
             </button>
 
-            <button class="poll-option" data-poll="2" data-idx="2" onclick="votePoll(2, 2)">
+            <button class="poll-option" onclick="votePoll(2, 2)">
               <div class="poll-bar" id="p2-bar-2"></div>
               <div class="poll-content">
                 <div class="poll-left">
@@ -1381,7 +1497,7 @@
               </div>
             </button>
 
-            <button class="poll-option best" data-poll="2" data-idx="3" onclick="votePoll(2, 3)">
+            <button class="poll-option" onclick="votePoll(2, 3)">
               <div class="poll-bar" id="p2-bar-3"></div>
               <div class="poll-content">
                 <div class="poll-left">
@@ -1394,27 +1510,60 @@
           </div>
 
           <div class="action-row">
-            <div style="display: flex; gap: 10px;">
-              <button class="btn-primary" onclick="toggleReveal('insight2', 'poll2Grid')">Mở / Ẩn nhận định</button>
-              <button class="btn-ghost" onclick="resetPoll(2)">Đặt lại phiếu</button>
-            </div>
-            <span style="font-size: 13px; color: var(--ink-light);">Gợi ý: Hỏi nhanh 1 bạn chọn B hoặc D xem ưu/nhược điểm là gì</span>
-          </div>
-
-          <div class="insight-reveal" id="insight2">
-            <strong>Nhận định:</strong> Tiền đứng yên (A) sẽ mất giá theo lạm phát; tiêu không kế hoạch (C) khiến tài sản cạn dần; “tất tay” mạo hiểm (B) mang rủi ro mất trắng. Nguyên tắc vàng là <strong>(D) đa dạng hoá nguồn thu và phân bổ vốn theo mức độ an toàn</strong> — phù hợp với điều kiện thực tế của học sinh.
+            <button class="btn-ghost" onclick="resetPoll(2)">Đặt lại phiếu</button>
+            <button class="btn-primary" onclick="nextSlide()">Xem nhận định tài chính →</button>
           </div>
         </div>
       </section>
 
-      <!-- SLIDE 6: PHẦN 2 - LÍ THUYẾT 5 BƯỚC -->
-      <section class="slide" data-title="Phần 2 · Lí thuyết: 5 bước lập kế hoạch tài chính cá nhân" data-notes="Để biến mong muốn thành kết quả thực tế, ta cần một quy trình rõ ràng gồm 5 bước. Bạn bấm lần lượt từ Bước 1 đến Bước 5 để giải thích bản chất lí thuyết và lưu ý tránh sai lầm ở mỗi bước.">
+      <!-- SLIDE 8: NHẬN ĐỊNH #3 (TÁCH RIÊNG) -->
+      <section class="slide" data-title="Nhận định #3: Nguyên tắc phân bổ & đa dạng hoá nguồn thu" data-notes="Từ kết quả bình chọn ở Slide 7, ta rút ra nhận định tài chính quan trọng: tiền đứng yên sẽ giảm sức mua, còn mạo hiểm tất tay thì rủi ro quá lớn. Tư duy bền vững là chia nguồn lực và kết hợp sức lao động với tiết kiệm an toàn.">
+        <div class="slide-top">
+          <span class="badge badge-emerald">Phần 2 · Nhận định</span>
+          <span class="slide-meta">Đánh giá 4 tư duy sử dụng tiền nhàn rỗi</span>
+        </div>
+        <h2>Nguyên tắc vàng: Không bỏ hết trứng vào một giỏ</h2>
+
+        <div class="slide-body">
+          <div class="poll-sync-chip" id="poll2Sync">Kết quả lớp vừa chọn: Chưa ghi nhận phiếu bình chọn</div>
+
+          <div class="verdict-hero">
+            <h3>Nhận định cốt lõi</h3>
+            <p>
+              Phát triển tài chính cá nhân không phải là đánh cược để giàu nhanh, mà là <strong>phân bổ hợp lí vốn, thời gian và năng lực</strong> để tiền vừa an toàn vừa sinh lời đều đặn.
+            </p>
+          </div>
+
+          <div class="grid-3">
+            <div class="analysis-card">
+              <span class="badge badge-amber" style="width: fit-content;">Phương án A &amp; C · Thụ động</span>
+              <h4>Tiền đứng yên hoặc tiêu hết</h4>
+              <p>Để yên không sinh lời sẽ bị giảm sức mua theo lạm phát; tiêu không kế hoạch khiến tài sản cạn dần mà không đạt mục tiêu nào.</p>
+            </div>
+
+            <div class="analysis-card">
+              <span class="badge badge-rose" style="width: fit-content;">Phương án B · Rủi ro cao</span>
+              <h4>“Tất tay” vào một kênh mạo hiểm</h4>
+              <p>Thiếu kinh nghiệm và không có khoản dự phòng dễ dẫn tới mất trắng vốn gốc, ảnh hưởng lớn đến tâm lí và việc học.</p>
+            </div>
+
+            <div class="analysis-card highlight-best">
+              <span class="badge badge-emerald" style="width: fit-content;">Phương án D · Cân bằng</span>
+              <h4>Đa dạng hoá &amp; Kết hợp năng lực</h4>
+              <p>Giữ phần an toàn bằng tiết kiệm, thử sức kinh doanh nhỏ trong tầm kiểm soát và tận dụng thời gian rảnh để tăng thu nhập bền vững.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 9: LÍ THUYẾT PHẦN 2 (CHỈ LÍ THUYẾT 5 BƯỚC) -->
+      <section class="slide" data-title="Lí thuyết Phần 2: Quy trình 5 bước lập kế hoạch tài chính" data-notes="Sau khi hiểu tư duy đúng, đây là phần lí thuyết trọng tâm của Phần 2: Quy trình 5 bước lập kế hoạch phát triển tài chính cá nhân. Bạn bấm lần lượt từng bước 1 đến 5 để trình bày ngắn gọn, rõ ràng.">
         <div class="slide-top">
           <span class="badge badge-teal">Phần 2 · Lí thuyết trọng tâm</span>
-          <span class="slide-meta">Bấm vào từng bước để xem phân tích &amp; lưu ý thực tiễn</span>
+          <span class="slide-meta">Bấm vào từng bước để xem trọng tâm &amp; lưu ý thực tiễn</span>
         </div>
         <h2>Quy trình 5 bước lập kế hoạch phát triển tài chính</h2>
-        <p class="subtitle">Một kế hoạch tài chính hiệu quả phải đảm bảo 3 yếu tố: <strong>Mục tiêu rõ ràng – Biện pháp khả thi – Theo dõi linh hoạt</strong>.</p>
+        <p class="subtitle">Một kế hoạch tài chính khả thi cần hội tụ 3 yếu tố: <strong>Mục tiêu rõ ràng – Biện pháp phù hợp – Theo dõi linh hoạt</strong>.</p>
 
         <div class="slide-body">
           <div class="steps-row" id="stepsRow"></div>
@@ -1422,47 +1571,60 @@
         </div>
       </section>
 
-      <!-- SLIDE 7: NHẬN ĐỊNH CHUYÊN SÂU & THẢO LUẬN MỞ -->
-      <section class="slide" data-title="Nhận định cốt lõi & Câu hỏi thảo luận mở" data-notes="Đây là slide tổng hợp 3 nhận định đắt giá nhất của bài thuyết trình, kèm 3 câu hỏi mở để giao lưu trực tiếp với khán giả. Bạn có thể bấm nút 'Đổi câu hỏi' để chọn câu phù hợp với thời gian còn lại của tiết học.">
+      <!-- SLIDE 10: 3 NHẬN ĐỊNH TỔNG HỢP (CHỈ NHẬN ĐỊNH, KHÔNG CÂU HỎI) -->
+      <section class="slide" data-title="Tổng hợp 3 nhận định cốt lõi" data-notes="Slide này tổng kết 3 nhận định đắt giá nhất kết nối cả 2 chủ đề của bài thuyết trình, đặc biệt là nhận định số 3: cảm xúc và tài chính có mối liên hệ cực kì chặt chẽ với nhau.">
         <div class="slide-top">
-          <span class="badge badge-indigo">Nhận định &amp; Mở rộng thảo luận</span>
-          <span class="slide-meta">Góc nhìn thực tế dành cho học sinh</span>
+          <span class="badge badge-indigo">Nhận định tổng hợp</span>
+          <span class="slide-meta">Góc nhìn thực tiễn dành cho học sinh</span>
         </div>
         <h2>3 nhận định cốt lõi cần ghi nhớ</h2>
+        <p class="subtitle">Những điểm mấu chốt kết nối năng lực làm chủ cảm xúc và năng lực quản trị tài chính cá nhân:</p>
 
         <div class="slide-body">
           <div class="grid-3">
             <div class="insight-card c1">
               <span class="badge badge-amber" style="width: fit-content;">Nhận định 1</span>
               <h3>Thói quen quan trọng hơn số vốn</h3>
-              <p>Đừng đợi có nhiều tiền mới bắt đầu quản lí. Lập kế hoạch từ những khoản nhỏ giúp hình thành kỉ luật tài chính và tránh chi tiêu theo cảm xúc.</p>
+              <p>Đừng đợi có nhiều tiền mới bắt đầu lập kế hoạch. Rèn kỉ luật quản lí từ những khoản nhỏ ngay khi còn đi học giúp hình thành nền tảng tự lập vững chắc về sau.</p>
             </div>
 
             <div class="insight-card c2">
               <span class="badge badge-teal" style="width: fit-content;">Nhận định 2</span>
               <h3>Sức lao động là đòn bẩy an toàn nhất</h3>
-              <p>Ở lứa tuổi học sinh, nâng cao năng lực và tận dụng thời gian rảnh (như dịp hè) giúp tăng thu nhập bền vững, không đánh đổi việc học và ít rủi ro mất vốn.</p>
+              <p>Với học sinh, đầu tư vào kĩ năng và tận dụng hợp lí thời gian rảnh (như dịp hè) mang lại thu nhập bền vững, không ảnh hưởng học tập và tránh rủi ro mất vốn.</p>
             </div>
 
             <div class="insight-card c3">
               <span class="badge badge-indigo" style="width: fit-content;">Nhận định 3</span>
               <h3>Cảm xúc và tài chính liên kết chặt chẽ</h3>
-              <p>Người thiếu kiểm soát cảm xúc rất dễ “vung tay quá trán” hoặc đầu tư bốc đồng. Làm chủ cảm xúc chính là nền tảng để giữ vững kế hoạch tài chính.</p>
+              <p>Thiếu kiểm soát cảm xúc rất dễ dẫn tới chi tiêu bốc đồng hoặc quyết định vội vàng. Làm chủ cảm xúc chính là nền tảng để giữ vững kỉ luật tài chính.</p>
             </div>
-          </div>
-
-          <div class="open-q-box">
-            <div>
-              <div class="open-q-label" id="openQLabel">Câu hỏi giao lưu khán giả (1 / 3)</div>
-              <div class="open-q-text" id="openQText"></div>
-            </div>
-            <button class="btn-primary" style="white-space: nowrap;" onclick="nextOpenQuestion()">Đổi câu hỏi ↻</button>
           </div>
         </div>
       </section>
 
-      <!-- SLIDE 8: CLOSING -->
-      <section class="slide slide-closing" data-title="Tổng kết & Lời cảm ơn" data-notes="Tóm lại, điều chỉnh cảm xúc giúp ta vững vàng trong giao tiếp và các mối quan hệ; lập kế hoạch tài chính giúp ta chủ động và tự lập trong tương lai. Cảm ơn thầy/cô và các bạn đã tham gia tương tác nhiệt tình cùng nhóm!">
+      <!-- SLIDE 11: CÂU HỎI THẢO LUẬN MỞ (CHỈ CÂU HỎI, TÁCH RIÊNG HOÀN TOÀN) -->
+      <section class="slide slide-question" data-title="Câu hỏi thảo luận mở cùng khán giả" data-notes="Slide giao lưu riêng biệt dành cho cả lớp trước khi kết thúc! Bạn có thể chọn 1 trong 3 câu hỏi mở bên dưới tuỳ vào thời lượng tiết học để mời các bạn chia sẻ góc nhìn cá nhân.">
+        <div class="slide-top">
+          <span class="badge badge-indigo">Giao lưu khán giả · Thảo luận mở</span>
+          <span class="slide-meta">Chọn câu hỏi để mời cả lớp chia sẻ quan điểm</span>
+        </div>
+
+        <div class="slide-body">
+          <div class="open-q-stage">
+            <div class="open-q-label" id="openQLabel">Câu hỏi giao lưu 1 / 3</div>
+            <div class="open-q-big" id="openQText"></div>
+            <div class="open-q-controls">
+              <button class="q-dot-btn active" onclick="setOpenQuestion(0, this)">Câu hỏi 1</button>
+              <button class="q-dot-btn" onclick="setOpenQuestion(1, this)">Câu hỏi 2</button>
+              <button class="q-dot-btn" onclick="setOpenQuestion(2, this)">Câu hỏi 3</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 12: CLOSING -->
+      <section class="slide slide-closing" data-title="Tổng kết & Lời cảm ơn" data-notes="Cảm ơn thầy/cô và các bạn đã tham gia bình chọn, trao đổi rất sôi nổi cùng nhóm 2. Mình xin phép kết thúc phần trình bày và rất mong nhận được góp ý từ thầy/cô và cả lớp!">
         <span class="badge" style="background: rgba(56, 189, 248, 0.16); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.35); margin-bottom: 18px;">
           Tổng kết bài thuyết trình
         </span>
@@ -1483,7 +1645,7 @@
         </div>
 
         <div class="thank-pill">
-          Cảm ơn thầy/cô và các bạn đã lắng nghe &amp; tương tác! · Mời đặt câu hỏi Q&amp;A
+          Cảm ơn thầy/cô và các bạn đã lắng nghe &amp; tương tác! · Q&amp;A
         </div>
       </section>
 
@@ -1514,9 +1676,9 @@
 
         <div class="progress-bar-wrap">
           <div class="deck-progress">
-            <div class="deck-progress-fill" id="deckProgressFill" style="width: 12.5%;"></div>
+            <div class="deck-progress-fill" id="deckProgressFill" style="width: 8.3%;"></div>
           </div>
-          <span class="slide-counter" id="slideCounter">1 / 8</span>
+          <span class="slide-counter" id="slideCounter">1 / 12</span>
         </div>
 
         <div class="controls-right">
@@ -1614,11 +1776,15 @@
     });
 
     /* ===========================
-       LIVE AUDIENCE POLLS (SLIDES 2 & 5)
+       LIVE AUDIENCE POLLS + SYNC TO NEXT SLIDE
     =========================== */
     const polls = {
       1: [0, 0, 0, 0],
       2: [0, 0, 0, 0]
+    };
+    const pollLabels = {
+      1: ["A (Phản bác ngay)", "B (Im lặng giận âm ỉ)", "C (Bình tĩnh nói chuyện riêng)", "D (Cười trừ cho qua)"],
+      2: ["A (Cất nguyên không lãi)", "B (Đầu tư mạo hiểm hết)", "C (Tiêu dần không kế hoạch)", "D (Chia vốn + làm thêm)"]
     };
 
     function renderPoll(pollId) {
@@ -1631,6 +1797,17 @@
         document.getElementById(`p${pollId}-pct-${i}`).textContent = `${pct}%`;
         document.getElementById(`p${pollId}-cnt-${i}`).textContent = `${c} phiếu`;
       });
+
+      const syncEl = document.getElementById(`poll${pollId}Sync`);
+      if (total === 0) {
+        syncEl.textContent = "Kết quả lớp vừa chọn: Chưa ghi nhận phiếu bình chọn";
+      } else {
+        const maxVal = Math.max(...counts);
+        const topIndices = counts.map((v, idx) => v === maxVal ? idx : -1).filter(idx => idx !== -1);
+        const topText = topIndices.map(idx => pollLabels[pollId][idx]).join(" & ");
+        const pct = Math.round((maxVal / total) * 100);
+        syncEl.textContent = `Lớp chọn nhiều nhất (${total} phiếu): ${topText} — ${pct}%`;
+      }
     }
 
     function votePoll(pollId, idx) {
@@ -1643,35 +1820,24 @@
       renderPoll(pollId);
     }
 
-    function toggleReveal(insightId, gridId) {
-      const box = document.getElementById(insightId);
-      const isShowing = box.classList.toggle("show");
-      document.querySelectorAll(`#${gridId} .poll-option`).forEach(el => {
-        el.classList.toggle("revealed", isShowing);
-      });
-    }
-
     /* ===========================
-       SLIDE 3: HIGHLIGHT POINTS
+       SLIDE 4: HIGHLIGHT POINTS
     =========================== */
     function togglePoint(el) {
       el.classList.toggle("active-point");
     }
 
     /* ===========================
-       SLIDE 4: COMMUNICATION CHALLENGE
+       SLIDE 5 -> SLIDE 6: CHOICE SYNC
     =========================== */
-    function selectChoice(el) {
+    function selectChoice(num, el) {
       document.querySelectorAll("#choiceGrid .choice-card").forEach(c => c.classList.remove("selected"));
       el.classList.add("selected");
-    }
-
-    function checkChoices() {
-      document.querySelectorAll("#choiceGrid .choice-card").forEach(c => c.classList.toggle("checked"));
+      document.getElementById("choiceSync").textContent = `Lựa chọn lớp vừa đánh dấu ở Slide trước: Cách nói ${num}`;
     }
 
     /* ===========================
-       SLIDE 6: 5 STEPS FINANCE THEORY
+       SLIDE 9: 5 STEPS FINANCE THEORY
     =========================== */
     const financeSteps = [
       {
@@ -1731,30 +1897,28 @@
     }
 
     /* ===========================
-       SLIDE 7: OPEN QUESTIONS
+       SLIDE 11: OPEN QUESTIONS
     =========================== */
     const openQuestions = [
       "Theo bạn, rào cản lớn nhất khiến học sinh khó duy trì kế hoạch tài chính cá nhân là gì?",
       "Giữa việc kiểm soát cảm xúc và quản lí tài chính cá nhân, bạn thấy có điểm chung nào thú vị?",
       "Nếu bắt đầu từ tháng tới, một mục tiêu tài chính nhỏ nhưng khả thi mà bạn muốn đặt ra là gì?"
     ];
-    let openQIdx = 0;
 
-    function renderOpenQuestion() {
-      document.getElementById("openQLabel").textContent = `Câu hỏi giao lưu khán giả (${openQIdx + 1} / ${openQuestions.length})`;
-      document.getElementById("openQText").textContent = openQuestions[openQIdx];
-    }
-
-    function nextOpenQuestion() {
-      openQIdx = (openQIdx + 1) % openQuestions.length;
-      renderOpenQuestion();
+    function setOpenQuestion(idx, btn) {
+      document.getElementById("openQLabel").textContent = `Câu hỏi giao lưu ${idx + 1} / ${openQuestions.length}`;
+      document.getElementById("openQText").textContent = openQuestions[idx];
+      if (btn) {
+        btn.parentElement.querySelectorAll(".q-dot-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+      }
     }
 
     /* INIT */
     renderPoll(1);
     renderPoll(2);
     selectStep(0);
-    renderOpenQuestion();
+    setOpenQuestion(0);
     updateDeck();
   </script>
 </body>
